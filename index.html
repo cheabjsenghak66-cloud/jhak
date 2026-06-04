@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>សៀវភៅឌីជីថលសន្ទនាភាសាកូរ៉េប្រចាំថ្ងៃ ២០ មេរៀន (ជំនាន់ថ្មី)</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        khmer: ['Kantumruy Pro', 'sans-serif'],
+                        korean: ['Noto Sans KR', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            800: '#0f172a', /* Dark Indigo Midnight */
+                            900: '#1e3a8a', /* Premium Royal Blue */
+                        },
+                        accent: {
+                            gold: '#d97706', /* Warm Elegant Gold */
+                            amber: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+        }
+        .active-tab {
+            border-bottom: 3px solid #d97706;
+            color: #d97706;
+            font-weight: 700;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .speaking-highlight {
+            background-color: #fef9c3 !important;
+            border-color: #facc15 !important;
+            transform: scale(1.005);
+            transition: all 0.2s ease-in-out;
+        }
+        
+        /* Print Styles for clean PDF export */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            header, footer, aside, .no-print {
+                display: none !important;
+            }
+            main {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-accent-gold/20 selection:text-primary-800">
+
+    <header class="bg-primary-800 text-white shadow-md sticky top-0 z-50 border-b border-accent-gold/30">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-br from-accent-gold to-accent-amber text-primary-800 p-2.5 rounded-xl shadow-lg">
+                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide flex items-center gap-2">
+                        សៀវភៅឌីជីថលកូរ៉េ <span class="text-xs bg-accent-gold text-white px-2 py-0.5 rounded-md font-poppins">V3.0 Standard</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-300 font-light">មេរៀនសន្ទនាវែង + ពាក្យគន្លឹះ + វេយ្យាករណ៍លម្អិត + ជំនួយការ AI</p>
+                </div>
+            </div>
+            
+            <!-- Mode Selector / Switcher -->
+            <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 shadow-inner">
+                <button onclick="switchMode('standard')" id="mode-standard" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-primary-800 transition-all shadow-sm">
+                    <i class="fa-solid fa-book mr-1 text-accent-gold"></i> សៀវភៅសិក្សា
+                </button>
+                <button onclick="switchMode('ai')" id="mode-ai" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1 text-accent-amber animate-pulse"></i> មន្ទីរពិសោធន៍ AI
+                </button>
+            </div>
+
+            <!-- Global Search & Font controls & Word Download -->
+            <div id="standardHeaderControls" class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+                <div class="relative w-full sm:w-48">
+                    <input type="text" id="searchInput" oninput="searchLessons()" placeholder="ស្វែងរកមេរៀន..." class="w-full bg-slate-950 text-white placeholder-slate-500 pl-9 pr-4 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent-gold text-xs border border-slate-800 transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-500 text-xs"></i>
+                </div>
+                <div class="flex gap-1.5 shrink-0">
+                    <button onclick="downloadAllLessonsAsWord()" class="bg-blue-900 hover:bg-blue-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold border border-blue-950 flex items-center gap-1.5 transition-all shadow-sm" title="ទាញយកសៀវភៅសិក្សាទាំងអស់ជា Word (.doc)">
+                        <i class="fa-solid fa-file-word text-blue-300"></i> <span>ទាញយកជា Word</span>
+                    </button>
+                    <button onclick="changeFontSize(-1)" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-2 rounded-lg text-xs font-bold border border-slate-800" title="បង្រួមអក្សរ">A-</button>
+                    <button onclick="changeFontSize(1)" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-2 rounded-lg text-xs font-bold border border-slate-800" title="ពង្រីកអក្សរ">A+</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+        
+        <!-- STANDARD BOOK VIEW -->
+        <div id="standardView" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Navigation Sidebar -->
+            <aside class="lg:col-span-4 flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden h-[calc(100vh-140px)] min-h-[550px]">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                    <span class="font-bold text-slate-800 flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-bookmark text-accent-gold"></i> មាតិកាមេរៀនសន្ទនា (២០)
+                    </span>
+                    <span id="completedCounter" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full text-xs font-bold">
+                        រៀនរួច៖ 0/20
+                    </span>
+                </div>
+                
+                <!-- Filter Tabs -->
+                <div class="flex border-b border-slate-200 text-xs font-semibold text-slate-500 bg-white">
+                    <button onclick="filterCategory('all')" id="tab-all" class="flex-1 py-3 text-center border-b-2 border-transparent hover:text-primary-900 transition-all active-tab">ទាំងអស់</button>
+                    <button onclick="filterCategory('basic')" id="tab-basic" class="flex-1 py-3 text-center border-b-2 border-transparent hover:text-primary-900 transition-all">កម្រិតដំបូង</button>
+                    <button onclick="filterCategory('inter')" id="tab-inter" class="flex-1 py-3 text-center border-b-2 border-transparent hover:text-primary-900 transition-all">កម្រិតបង្គួរ</button>
+                    <button onclick="filterCategory('advanced')" id="tab-advanced" class="flex-1 py-3 text-center border-b-2 border-transparent hover:text-primary-900 transition-all">កម្រិតមធ្យម</button>
+                </div>
+
+                <!-- Lessons scrollable container -->
+                <div id="lessonList" class="flex-grow overflow-y-auto custom-scrollbar p-3 space-y-2 bg-slate-50/50">
+                    <!-- Loaded dynamically via Javascript -->
+                </div>
+            </aside>
+
+            <!-- Right Detailed Reader Panel -->
+            <section class="lg:col-span-8 flex flex-col gap-6">
+                <!-- Control Panel (Aesthetics, Engine, TTS) -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4 no-print">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="text-xs font-bold text-slate-500 flex items-center gap-1">
+                            <i class="fa-solid fa-sliders text-accent-gold"></i> ជម្រើសការសិក្សា៖
+                        </span>
+                        
+                        <!-- Phonetic pronunciation toggle -->
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="phoneticToggle" onchange="togglePhonetics()" checked class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-900"></div>
+                            <span class="ml-2 text-xs font-medium text-slate-700 select-none">បង្ហាញអក្សរអានខ្មែរ</span>
+                        </label>
+
+                        <!-- Voice engine selector -->
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold text-slate-400">សំឡេង៖</span>
+                            <select id="voiceEngine" onchange="handleVoiceEngineChange()" class="bg-slate-100 border border-slate-200 text-slate-700 text-xs rounded-lg p-1.5 font-bold focus:outline-none focus:ring-1 focus:ring-accent-gold">
+                                <option value="gemini-ai" selected>🌸 AI ស៊ូមី (ស្រីកូរ៉េ ២៥ឆ្នាំ ក្រុងសេអ៊ូល)</option>
+                                <option value="system">💻 សំឡេងប្រព័ន្ធឧបករណ៍របស់អ្នក</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- TTS Speed Control -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-bold text-slate-400">ល្បឿន៖</span>
+                        <select id="ttsSpeed" class="bg-slate-100 border border-slate-200 text-slate-700 text-xs rounded-lg p-1.5 font-bold focus:outline-none focus:ring-1 focus:ring-accent-gold">
+                            <option value="0.5">0.5x (យឺតខ្លាំង)</option>
+                            <option value="0.75" selected>0.75x (យឺតល្មម)</option>
+                            <option value="1.0">1.0x (ធម្មតា)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Main Study Area containing Dialogue, Vocabulary, and Grammar tabs -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between min-h-[550px] print-card" id="lessonDetail">
+                    <!-- Loaded dynamically, showing default empty state first -->
+                    <div class="flex flex-col items-center justify-center text-center h-full py-28 text-slate-400">
+                        <i class="fa-solid fa-book-open-reader text-7xl text-slate-200 mb-4"></i>
+                        <p class="font-bold text-lg text-slate-700 font-khmer">សូមជ្រើសរើសមេរៀនដើម្បីចាប់ផ្តើមរៀន!</p>
+                        <p class="text-xs text-slate-400 mt-2 max-w-sm">ចុចលើបញ្ជីមេរៀននៅខាងឆ្វេង ដើម្បីចាប់ផ្ដើមអានការសន្ទនាវែងៗ ស្តាប់ការបញ្ចេញសំឡេង និងសិក្សាវេយ្យាករណ៍លម្អិត។</p>
+                    </div>
+                </div>
+
+                <!-- Beautiful Quiz & Interactive Game Section -->
+                <div class="bg-gradient-to-r from-primary-800 to-indigo-950 rounded-2xl p-5 text-white flex flex-col sm:flex-row justify-between items-center gap-4 shadow-md no-print">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-xl text-accent-gold shadow-sm text-xl shrink-0">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base">ល្បែងសំណួរចម្លើយ (Interactive Quiz)</h3>
+                            <p class="text-xs text-slate-300 mt-1">វាស់ស្ទង់ការចងចាំរបស់អ្នកតាមរយៈល្បែងផ្គូរផ្គងអត្ថន័យ និងការបកប្រែប្រយោគសន្ទនាទាំង ២០ មេរៀន。</p>
+                        </div>
+                    </div>
+                    <button onclick="startQuiz()" class="bg-accent-gold text-white hover:bg-amber-600 transition-all font-bold text-sm px-6 py-3 rounded-xl shadow-md shrink-0 w-full sm:w-auto">
+                        <i class="fa-solid fa-play mr-1.5"></i> សាកល្បងលេងឥឡូវនេះ
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- AI LEARNING LAB VIEW (Hidden by default) -->
+        <div id="aiView" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Sidebar: AI Tools Panel -->
+            <aside class="lg:col-span-4 flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden h-[calc(100vh-140px)] min-h-[550px]">
+                <div class="p-4 bg-slate-900 text-white flex justify-between items-center border-b border-accent-gold/20">
+                    <span class="font-bold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-robot text-accent-gold"></i> មន្ទីរពិសោធន៍សិក្សា AI
+                    </span>
+                </div>
+                
+                <!-- AI Features Nav List -->
+                <div class="p-4 flex-grow space-y-3 bg-slate-50/50">
+                    <div onclick="selectAiTab('chat')" id="ai-tab-chat" class="p-4 rounded-xl cursor-pointer border-2 border-primary-900 bg-blue-50/50 hover:bg-white transition-all shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-primary-900 text-white p-2.5 rounded-lg text-lg">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">ដៃគូសន្ទនា AI (AI Chat)</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">ជជែកកំសាន្ត និងកែលម្អវេយ្យាករណ៍ភ្លាមៗ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div onclick="selectAiTab('explainer')" id="ai-tab-explainer" class="p-4 rounded-xl cursor-pointer border-2 border-transparent bg-white hover:bg-slate-100/50 transition-all shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-indigo-600 text-white p-2.5 rounded-lg text-lg">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">ម៉ាស៊ីនវិភាគប្រយោគ (Explainer)</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">បកប្រែ បំបែកពាក្យ និងពន្យល់វេយ្យាករណ៍</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div onclick="selectAiTab('generator')" id="ai-tab-generator" class="p-4 rounded-xl cursor-pointer border-2 border-transparent bg-white hover:bg-slate-100/50 transition-all shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-emerald-600 text-white p-2.5 rounded-lg text-lg">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">បង្កើតមេរៀនផ្ទាល់ខ្លួន (Generator)</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">សរសេរមេរៀនសន្ទនាថ្មីៗតាមចំណង់ចំណូលចិត្ត</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Connectivity Info -->
+                <div class="p-4 border-t border-slate-200 bg-slate-50 text-xs text-slate-500">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-slate-700">Gemini Cloud Connect</span>
+                        <span class="text-green-600 font-bold flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span>
+                    </div>
+                    <p class="leading-relaxed text-[11px]">ប្រព័ន្ធសិក្សា AI ត្រូវបានតភ្ជាប់ស្វ័យប្រវត្តិតាមរយៈគំរូម៉ូដែល <span class="font-mono text-[10px] bg-slate-200 px-1 rounded">gemini-3-flash-preview</span>。</p>
+                </div>
+            </aside>
+
+            <!-- Right Content Area: AI Workspace -->
+            <section class="lg:col-span-8 flex flex-col gap-6">
+                <!-- AI CHAT MODULE -->
+                <div id="aiModuleChat" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-[calc(100vh-140px)] min-h-[550px]">
+                    <!-- Chat Header -->
+                    <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="relative">
+                                <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-primary-900 font-bold border border-indigo-200">
+                                    수미
+                                </div>
+                                <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full animate-pulse"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-800">ស៊ូមី (수미) - គ្រូបង្វឹកភាសាកូរ៉េ AI</h3>
+                                <p class="text-[11px] text-green-600 font-medium">កំពុងអនឡាញ • ត្រៀមខ្លួនជួយកែកំហុសវេយ្យាករណ៍របស់អ្នក</p>
+                            </div>
+                        </div>
+                        <button onclick="resetChat()" class="text-xs text-slate-500 hover:text-red-500 transition-colors font-semibold font-khmer">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> សម្អាតសារជជែក
+                        </button>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div id="aiChatMessages" class="flex-grow p-4 overflow-y-auto space-y-4 custom-scrollbar bg-slate-50/30">
+                        <div class="flex items-start gap-3 max-w-[85%]">
+                            <div class="w-8 h-8 rounded-full bg-primary-900 text-white flex items-center justify-center text-xs shrink-0 font-bold font-korean">수미</div>
+                            <div class="space-y-1">
+                                <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-100">
+                                    <p class="font-korean font-bold text-slate-800">안녕하세요! 저는 한국어 선생님 수미예요. 요즘 한국어 공부는 재미있나요? 말해보고 싶은 게 있으면 편하게 적어주세요!</p>
+                                    <p class="text-[13px] text-indigo-600 italic mt-1 font-semibold leading-relaxed">អានថា៖ អាន-ន្យ៉ង់-ហា-សេ-យ៉ូ! ចូនឹន ហានគូកក សន់សែងនីម ស៊ូមីយេយ៉ូ។ យ៉ូជុម ហានគូកក គង់ពូនឺន ឆែមីអ៊ីតណាយ៉ូ? ម៉ាល់ហេភូកូ ស៊ីភឹន គេ អ៊ីតស៊ឺម្យន់ ផ្យន់ហាគេ ឆកអរជូសេយ៉ូ!</p>
+                                    <p class="text-[14px] text-slate-600 mt-1 font-khmer leading-relaxed">សួស្តី! ខ្ញុំជាគ្រូបង្រៀនភាសាកូរ៉េ ស៊ូមី។ តើការសិក្សាភាសាកូរ៉េសព្វថ្ងៃនេះសប្បាយរីករាយទេ? ប្រសិនបើអ្នកចង់និយាយអ្វីមួយ សូមសរសេរចុះតាមសម្រួល!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Controls -->
+                    <div class="p-3 border-t border-slate-200 bg-white">
+                        <form id="aiChatForm" onsubmit="sendAiChatMessage(event)" class="flex gap-2">
+                            <input type="text" id="aiChatInput" placeholder="សរសេរឃ្លាសន្ទនាជាភាសាកូរ៉េ ឬខ្មែរនៅទីនេះ..." class="flex-grow bg-slate-50 border border-slate-200 text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-900 focus:bg-white transition-all font-medium">
+                            <button type="submit" id="aiChatSendBtn" class="bg-primary-900 hover:bg-blue-800 text-white px-5 rounded-xl text-sm font-bold flex items-center justify-center transition-all shadow-md shrink-0">
+                                <i class="fa-solid fa-paper-plane mr-1.5"></i> ផ្ញើ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- AI EXPLAINER MODULE -->
+                <div id="aiModuleExplainer" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                    <div class="flex items-start gap-3.5 border-b border-slate-200 pb-4">
+                        <div class="bg-indigo-100 text-indigo-700 p-3 rounded-xl text-xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base text-slate-800">ម៉ាស៊ីនវិភាគ និងពន្យល់ប្រយោគឆ្លាតវៃ</h3>
+                            <p class="text-xs text-slate-500">គ្រាន់តែវាយបញ្ចូលប្រយោគ ឬពាក្យកូរ៉េណាមួយ AI នឹងជួយបកប្រែ បង្រៀនអាន និងបំបែករចនាសម្ព័ន្ធវេយ្យាករណ៍ជាភាសាខ្មែរយ៉ាងលម្អិត。</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 font-khmer">បញ្ចូលឃ្លា ឬប្រយោគភាសាកូរ៉េរបស់អ្នក៖</label>
+                        <textarea id="explainerInput" rows="3" placeholder="ឧទាហរណ៍៖ 주말에 친구하고 같이 삼겹살을 먹으러 가기로 했어요." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:bg-white transition-all font-korean font-bold text-slate-800"></textarea>
+                    </div>
+
+                    <button onclick="analyzeSentence()" id="explainerSubmitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 font-khmer text-sm">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> វិភាគប្រយោគឥឡូវនេះ
+                    </button>
+
+                    <!-- Explainer Result Area -->
+                    <div id="explainerResult" class="hidden space-y-5 bg-slate-50/50 rounded-2xl p-5 border border-slate-200">
+                        <!-- Result gets dynamically loaded here -->
+                    </div>
+                </div>
+
+                <!-- AI GENERATOR MODULE -->
+                <div id="aiModuleGenerator" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5 font-khmer">
+                    <div class="flex items-start gap-3.5 border-b border-slate-200 pb-4">
+                        <div class="bg-emerald-100 text-emerald-700 p-3 rounded-xl text-xl">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base text-slate-800">សរសេរមេរៀនផ្ទាល់ខ្លួនដោយស្វ័យប្រវត្តិ</h3>
+                            <p class="text-xs text-slate-500">បង្កើតមេរៀនសន្ទនាថ្មីៗ តាមស្ថានភាពដែលអ្នកចង់បាន (ឧ. ឆែកអ៊ីនធឺណិត, សម្ភាសន៍ការងារ, នៅហាងកាហ្វេ)។ មេរៀនដែលបង្កើតរួចនឹងដាក់បញ្ចូលទៅក្នុងសៀវភៅរបស់អ្នកភ្លាមៗ!</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-500">តើអ្នកចង់ឱ្យមេរៀនថ្មីនិយាយអំពីប្រធានបទអ្វី?</label>
+                            <input type="text" id="generatorTopic" placeholder="ឧទាហរណ៍៖ ការបញ្ជាទិញកាហ្វេ និងនំនៅ Starbucks" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all font-medium text-slate-800">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-500">កម្រិតលំបាក៖</label>
+                                <select id="generatorLevel" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    <option value="basic">កម្រិតដំបូង (Basic)</option>
+                                    <option value="inter" selected>កម្រិតបង្គួរ (Intermediate)</option>
+                                    <option value="advanced">កម្រិតមធ្យម (Advanced)</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-500">ចំនួនឃ្លាសន្ទនា៖</label>
+                                <select id="generatorLength" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    <option value="4">៤ ឃ្លា (ខ្លីល្មម)</option>
+                                    <option value="6" selected>៦ ឃ្លា (ល្អបំផុត)</option>
+                                    <option value="8">៨ ឃ្លា (លម្អិតវែង)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="generateCustomLesson()" id="generatorSubmitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-gears"></i> បង្កើត និងបន្ថែមមេរៀនទៅក្នុងសៀវភៅ
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none z-50 transform translate-y-2 no-print">
+        <i id="toastIcon" class="fa-solid fa-info text-accent-gold"></i>
+        <span id="toastMsg" class="text-xs font-semibold"></span>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4 no-print">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl p-6 relative overflow-hidden">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-primary-900/10 text-primary-900 p-2.5 rounded-xl">
+                    <i class="fa-solid fa-trophy text-xl text-accent-gold"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-800">សាកល្បងសមត្ថភាពភាសាកូរ៉េ</h3>
+            </div>
+
+            <div id="quizContent" class="space-y-4">
+                <!-- Dynamic quiz rendering -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6 border-t border-slate-800 mt-8 font-khmer no-print">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© ២០២៦ សៀវភៅឌីជីថលសន្ទនាភាសាកូរ៉េប្រចាំថ្ងៃ។ រចនាម៉ូដឡើងវិញប្រកបដោយស្តង់ដារខ្ពស់។</p>
+            <p class="text-slate-500 font-medium">សាស្ត្រាចារ្យភាសាកូរ៉េផ្ទាល់ខ្លួនរបស់អ្នក <i class="fa-solid fa-heart text-red-500"></i></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript - Database & Core Logic -->
+    <script>
+        // FontSize Tracker
+        let currentFontSize = 15; 
+
+        // Dynamic 20 Lessons containing Detailed Grammar and expanded vocabulary
+        const lessons = [
+            {
+                id: 1,
+                title: "ការសួរសុខទុក្ខ (인사하기)",
+                category: "basic",
+                dialogues: [
+                    { speaker: "A", kr: "안녕하세요! 진짜 오랜만이에요. 그동안 잘 지내셨어요?", phonetic: "អាន-ន្យ៉ង់-ហា-សេ-យ៉ូ! ឈីន-ច្ឆា អូ-រ៉ែន-ម៉ាន-នី-អេ-យ៉ូ។ គឺ-ដុង-អាន ឆាល់ ឈី-ណែ-ស្យោ-សូ-យ៉ូ?", kh: "សួស្តី! ពិតជាខានជួបគ្នាយូរហើយ។ កន្លងមកនេះតើសុខសប្បាយជាទេ?" },
+                    { speaker: "B", kr: "어머, 영희 씨! 네, 잘 지냈어요. 철수 씨는요?", phonetic: "អរ-មរ, យ៉ង់-ហ៊ី ស៊ី! នេ, ឆាល់ ឈី-ណែ-សូ-យ៉ូ។ ឆល-ស៊ូ ស៊ី-នឹន-យ៉ូ?", kh: "អូហូ, អ្នកនាង យ៉ង់ហ៊ី! ចាស ខ្ញុំសុខសប្បាយជាទេ។ ចុះលោក ឆលស៊ូ វិញ?" },
+                    { speaker: "A", kr: "저도 덕분에 아주 잘 지내고 있어요. 요즘 회사 일이 바쁘세요?", phonetic: "ចូ-ដូ ថុក-ភូ-នេ អា-ជូ ឆាល់ ឈី-ណែ-កូ អ៊ីត-សូ-យ៉ូ។ យ៉ូ-ជុម ហ្វេ-សា អ៊ី-រី ផា-ប៊ឺ-សេ-យ៉ូ?", kh: "ខ្ញុំក៏សុខសប្បាយខ្លាំងណាស់ដែរដោយសារតែបានការបារម្ភពីអ្នក។ សព្វថ្ងៃនេះការងារនៅក្រុមហ៊ុនរវល់ខ្លាំងទេ?" },
+                    { speaker: "B", kr: "최근에 새 프로젝트를 시작해서 정신이 없네요. 철수 씨는 어때요?", phonetic: "ឆ្វេ-គឹន-នេ សែ ភឺ-រ៉ូ-ជេក-ធឺ-រឹល ស៊ី-ចាក់-ឃែ-សរ ចង់-ស៊ីន-នី អប់-នេ-យ៉ូ។ ឆល-ស៊ូ ស៊ី-នឺន អរ-ទែ-យ៉ូ?", kh: "ថ្មីៗនេះដោយសារតែចាប់ផ្ដើមគម្រោងការងារថ្មី ដូចនេះរវល់រហូតវិលក្បុងតែម្ដង។ ចុះលោក ឆលស៊ូ វិញ?" },
+                    { speaker: "A", kr: "저는 평소랑 비슷해요. 그래도 주말에는 푹 쉬려고 노력 중이에요.", phonetic: "ចូ-នឺន ផ្យង់-សូ-រ៉ាំង ភី-ស៊ឹត-ថែ-យ៉ូ។ គឺ-រ៉ែ-ដូ ឈូ-ម៉ា-រេ-នឺន ភុក ស៊្វី-လျោ-កូ ណូ-រ្យក ជុង-អ៊ី-អេ-យ៉ូ។", kh: "ខ្ញុំគឺដូចធម្មតាទេបាទ។ ប៉ុន្តែទោះជាយ៉ាងណា ខ្ញុំព្យាយាមសម្រាកឱ្យបានពេញលេញនៅថ្ងៃចុងសប្តាហ៍។" },
+                    { speaker: "B", kr: "정말 좋은 생각이네요. 건강을 잘 챙겨야 하니까요.", phonetic: "ចុង-ម៉าล ឆូ-អ៊ุน សែង-កា-គី-នេ-យ៉ូ។ ខន់-កាំង-ងឹល ឆាល់ ឆែង-គ្យោ-យ៉ា ហា-នី-កា-យ៉ូ។", kh: "ជាគំនិតល្អណាស់បាទ។ ពីព្រោះពួកយើងត្រូវតែថែរក្សាសុខភាពឱ្យបានល្អ។" },
+                    { speaker: "A", kr: "아, 그러시군요. 우리 조만간 맛있는 거 먹으러 가요.", phonetic: "អា, គឺ-រ៉ូ-ស៊ី-គូន-យូ។ អ៊ូ-រី ឆូ-មាន-កាន ម៉ា-ស៊ីត-នឹន កោ ម៉ុក-គឺ-រ៉ូ ខា-យ៉ូ។", kh: "អូ អញ្ចឹងទេហ្ហេ៎។ ពួកយើងក្នុងពេលឆាប់ៗនេះ ទៅញ៉ាំរបស់ឆ្ងាញ់ៗជាមួយគ្នាណា។" },
+                    { speaker: "B", kr: "좋은 생각이에요! 다음 주에 제가 다시 연락할게요.", phonetic: "ឆូ-អ៊ุน សែង-កា-គី-អេ-យ៉ូ! ថា-អ៊ឹម ជូ-អេ ជេ-កา ថា-ស៊ី យ៉ន់-រ៉ាក់-ហាល-គែ-យ៉ូ។", kh: "ជាគំនិតល្អណាស់! សប្តាហ៍ក្រោយខ្ញុំនឹងទាក់ទងទៅលោកម្តងទៀត។" }
+                ],
+                vocab: [
+                    { word: "그동안", meaning: "កន្លងមកនេះ (in the meantime)" },
+                    { word: "정신이 없다", meaning: "រវល់វិលក្បុង/គ្មានសតិអារម្មណ៍" },
+                    { word: "조만간", meaning: "ក្នុងពេលឆាប់ៗនេះ (sooner or later)" }
+                ],
+                grammar: {
+                    structure: "N + 덕분에 (អរគុណចំពោះ... / ដោយសារតែ...)",
+                    explanation: "ប្រើប្រាស់ជាមួយនាមដើម្បីបង្ហាញការដឹងគុណចំពោះលទ្ធផលវិជ្ជមានដែលទទួលបានពីនាមនោះ។ ប្រសិនបើប្រើជាមួយកិរិយាសព្ទគឺប្រើទម្រង់ `-(으)ㄴ 덕분에`។",
+                    example_kr: "철수 씨 덕분에 시험에 합격했어요.",
+                    example_kh: "ដោយសារតែមានជំនួយពីលោក ឆលស៊ូ ទើបខ្ញុំប្រឡងជាប់។"
+                }
+            },
+            {
+                id: 2,
+                title: "ការសួរម៉ោង និងពេលវេលា (시간 묻기)",
+                category: "basic",
+                dialogues: [
+                    { speaker: "A", kr: "실례지만 지금 몇 시인지 알려주실 수 있나요?", phonetic: "ស៊ិល-ល្យេ-ជី-មាន ឈី-គឹម ម្យ៉ុត ស៊ី-អ៊ីន-ជី អាល-ល្យោ-ជូ-ស៊ីល ស៊ូ អ៊ីត-ណា-យ៉ូ?", kh: "អធ្យាស្រ័យ តើអាចជួយប្រាប់ខ្ញុំបន្តិចបានទេថាឥឡូវនេះម៉ោងប៉ុន្មានហើយ?" },
+                    { speaker: "B", kr: "지금 정확히 오전 10시 반이에요. 왜 그러세요?", phonetic: "ឈី-គឹម ចុង-ហ្វាក់-ហ៊ី អូ-ជន់ យ៉ល-ស៊ី ផាន-នី-អេ-យ៉ូ។ វ៉ែ គឺ-រ៉ូ-សេ-យ៉ូ?", kh: "ឥឡូវនេះគឺចំម៉ោង ១០ កន្លះព្រឹកតែម្ដង។ មានការអ្វីមែនទេ?" },
+                    { speaker: "A", kr: "오늘 오전 11시에 아주 중요한 약속이 있거든요.", phonetic: "អូ-ណឹល អូ-ជន់ យ៉ល-រ៉ាន-ស៊ី-អេ អា-ជូ ជុង-យូ-ហាន់ យ៉ាក់-សុក-គី អ៊ីត-គរ-ឌឺន-យ៉ូ។", kh: "គឺដោយសារតែថ្ងៃនេះនៅម៉ោង ១១ ព្រឹក ខ្ញុំមានការណាត់ជួបដ៏សំខាន់ខ្លាំងណាស់។" },
+                    { speaker: "B", kr: "아, 그러시군요! 약속 장소까지 가려면 서둘러야겠어요. 여기서 멀어요?", phonetic: "អា, គឺ-រ៉ូ-ស៊ី-គូន-យូ! យ៉ាក់-សុក ឆាំង-សូ-កា-ជី ខា-လျោ-ម្យន់ សរ-ឌុល-លរ-យ៉า-កេត-សូ-យ៉ូ។ យ៉ូ-គី-សរ ម៉រ-រ៉ូ-យ៉ូ?", kh: "អូ អញ្ចឹងទេហ្ហេ៎! បើចង់ទៅដល់កន្លែងណាត់ជួបឱ្យទាន់ពេល លោកត្រូវតែប្រញាប់ប្រញាល់បន្តិចហើយ។ តើឆ្ងាយពីទីនេះទេ?" },
+                    { speaker: "A", kr: "버스로 가면 20분 정도 걸리는데, 지금 차가 밀릴까 봐 걱정돼요.", phonetic: "ផរ-ស៊ឺ-រូ ខា-ម្យន់ អ៊ី-ស៊ីប-ភូន ជង់-ដូ ខល-លី-នឹន-ដេ, ឈី-គឹម ឆា-កា មីល-លីល-កា ភ្វា ខក-ចង់-ទ្វេ-យ៉ូ។", kh: "បើធ្វើដំណើរតាមឡានក្រុង ត្រូវចំណាយពេលប្រហែល ២០នាទី ប៉ុន្តែខ្ញុំបារម្ភខ្លាចស្ទះផ្លូវនៅពេលនេះ។" },
+                    { speaker: "B", kr: "그렇다면 버스보다 지하철을 타는 게 훨씬 안전할 것 같아요.", phonetic: "គឺ-រ៉ុត-ថា-ម្យន់ ផរ-ស៊ឺ-ភូ-ដា ឈី-ហា-ឆល-រឹល ថា-នឹន គេ ហ្វល-ស៊ីន អាន-ចន់-ហាល កត់ ខា-ថា-យ៉ូ។", kh: "បើអញ្ចឹងទេ ជិះរថភ្លើងក្រោមដីប្រហែលជាមានសុវត្ថិភាព និងទាន់ពេលជាងជិះឡានក្រុងឆ្ងាយណាស់។" },
+                    { speaker: "A", kr: "네, 맞아요. 가려면 지금 바로 출발해야 해요.", phonetic: "នេ, ម៉ា-ជា-យ៉ូ។ ខា-လျោ-ម្យន់ ឈី-គឹម ផា-រូ ឈុល-បាល-ហែ-យ៉ា ហែ-យ៉ូ។", kh: "បាទ ពិតប្រាកដណាស់។ បើចង់ទៅទាន់ គឺត្រូវតែចេញដំណើរពីឥឡូវនេះភ្លាមតែម្ដង។" },
+                    { speaker: "B", kr: "조심히 가시고 약속 잘 마치고 오세요.", phonetic: "ឆូ-ស៊ីម-ហ៊ី ខា-ស៊ី-កូ យ៉ាក់-សុក ឆាល់ ម៉ា-ឈី-កូ អូ-សេ-យ៉ូ។", kh: "សូមធ្វើដំណើរដោយសុវត្ថិភាព ហើយសង្ឃឹមថាការណាត់ជួបប្រព្រឹត្តទៅបានល្អណា។" }
+                ],
+                vocab: [
+                    { word: "정확히", meaning: "យ៉ាងប្រាកដ/ចំល្អ" },
+                    { word: "서두르다", meaning: "ប្រញាប់ប្រញាល់" },
+                    { word: "출발하다", meaning: "ចេញដំណើរ" }
+                ],
+                grammar: {
+                    structure: "V + 려던 참이다 (កំពុងតែគិតចង់... ល្មម)",
+                    explanation: "ប្រើដើម្បីបង្ហាញថាសកម្មភាព ឬបំណងមួយកំពុងរៀបនឹងធ្វើឡើងក្នុងពេលបច្ចុប្បន្នភ្លាមៗ នៅពេលដែលនរណាម្នាក់ដាស់តឿន។",
+                    example_kr: "저도 지금 막 가려던 참이었어요.",
+                    example_kh: "ខ្ញុំក៏កំពុងតែរៀបនឹងទៅឥឡូវនេះល្មមដែរ។"
+                }
+            },
+            {
+                id: 3,
+                title: "ការសួររកបន្ទប់ទឹក និងទិសដៅ (화장실 찾기)",
+                category: "basic",
+                dialogues: [
+                    { speaker: "A", kr: "실례합니다. 화장실이 어디에 있는지 도저히 못 찾겠어요.", phonetic: "ស៊ិល-ល្យេ-ហាំ-នី-ដា។ ហ្វា-ចាំង-ស៊ី-រី អរ-ឌី-អេ អ៊ីត-នឹន-ជី ថូ-ចរ-ហ៊ី មុត ឆា-កេត-សូ-យ៉ូ។", kh: "អធ្យាស្រ័យ។ ខ្ញុំរកបន្ទប់ទឹកមិនឃើញទាល់តែសោះ តើវាស្ថិតនៅកន្លែងណាដែរ?" },
+                    { speaker: "B", kr: "이 복도를 따라서 똑바로 가시면 오른쪽에 보여요.", phonetic: "អ៊ី ភុក-ទោ-រឹល ថា-រ៉ា-សរ តុករ្ន-ផា-រូ ខា-ស៊ី-ម្យន់ អូ-រុន-쪽-គេ ភូ-យ៉ូ-យ៉ូ។", kh: "ប្រសិនបើដើរត្រង់ទៅតាមច្រកផ្លូវដើរនេះ នោះលោកនឹងឃើញវានៅខាងស្តាំដៃ។" },
+                    { speaker: "A", kr: "아, 엘리베이터 옆에 있는 그 문인가요?", phonetic: "អា, អែល-លី-វេ-អ៊ី-ថរ យ៉ប-ផេ អ៊ីត-នឹន គឺ មូន-អ៊ីន-កា-យ៉ូ?", kh: "អូ តើជាទ្វារដែលស្ថិតនៅក្បែរជណ្តើរយន្តនោះមែនទេ?" },
+                    { speaker: "B", kr: "아니요, 거기는 직원 전용 창고이고 조금 더 가셔야 해요.", phonetic: "អា-នី-យ៉ូ, ខូ-គី-នឺន ឈីក-វ៉ន ឆន់-យ៉ុង ឆាំង-កូ-អ៊ី-កូ ចូ-គឹម ថរ ខា-ស្យា ហែ-យ៉ូ។", kh: "មិនមែនទេ នៅទីនោះគឺជាឃ្លាំងសម្រាប់បុគ្គលិកតែប៉ុណ្ណោះ លោកត្រូវដើរទៅមុខបន្តិចទៀត។" },
+                    { speaker: "A", kr: "아, 그렇군요. 하마터면 창고로 들어갈 번했네요.", phonetic: "អា, គឺ-រ៉ុត-គូន-យូ។ ហា-ម៉า-ថរ-ម្យន់ ឆាំង-កូ-រូ ឌឺ-រ៉ូ-កាល បន់-ហែត-នេ-យ៉ូ។", kh: "អូ អញ្ចឹងទេហ្ហេ៎។ បន្តិចទៀតកុំតែបានអ្នកជួយ កុំអីខ្ញុំដើរចូលទៅក្នុងឃ្លាំងបាត់ទៅហើយ។" },
+                    { speaker: "B", kr: "네, 맞아요. 큰 표지판이 있으니까 금방 찾으실 거예요.", phonetic: "네, 맞아요. 큰 표지판이 있으니까 금방 찾으실 거예요.", kh: "បាទ ពិតហើយ។ ដោយសារតែនៅទីនោះមានផ្លាកសញ្ញាធំៗ លោកមុខជាប្រាកដជាស្វែងរកឃើញឆាប់ៗ។" },
+                    { speaker: "A", kr: "안내해주셔서 정말 감사합니다. 큰 도움이 되었어요.", phonetic: "អាន-ណែ-ហែ-ជូ-ស្យោ-សរ ចុង-ម៉ាល ខាំ-សា-ហាំ-នី-ដា។ ឃឹន ថូ-អ៊ូ-មី ទ្វេ-អរ-សូ-យ៉ូ។", kh: "អរគុណខ្លាំងណាស់សម្រាប់ការជួយនាំផ្លូវ។ វាពិតជាបានជួយខ្ញុំច្រើនណាស់។" },
+                    { speaker: "B", kr: "별말씀을요. 즐거운 시간 보내세요.", phonetic: "ព្យល-ម៉ាល់-ស្ភឹ-មុល-យ៉ូ។ ជឹល-កោ-អ៊ุน ស៊ី-កាន ភូ-ណែ-សេ-យ៉ូ។", kh: "មិនអីទេបាទ ជាការរាប់អានគ្នាទេ។ សូមរីករាយនឹងពេលវេលារបស់លោកចុះណា។" }
+                ],
+                vocab: [
+                    { word: "도저히", meaning: "តាមរបៀបណា ក៏មិន... (ទាល់តែសោះ)" },
+                    { word: "전용", meaning: "សម្រាប់ប្រើប្រាស់ផ្ទាល់/ដាច់ដោយឡែក" },
+                    { word: "하마터면", meaning: "ស្ទើរតែ/ប៊ិះនឹង" }
+                ],
+                grammar: {
+                    structure: "하마터면 + V + (으)ㄹ 뻔하다 (ប៊ិះនឹង... ទៅហើយ)",
+                    explanation: "ប្រើប្រាស់ដើម្បីបញ្ជាក់ពីព្រឹត្តិការណ៍គ្រោះថ្នាក់ ឬអវិជ្ជមានណាមួយដែលស្ទើរតែបានកើតឡើង ប៉ុន្តែសំណាងល្អត្រូវបានរារាំងទាន់ពេល។",
+                    example_kr: "하마터면 지각할 뻔했어요.",
+                    example_kh: "ប៊ិះនឹងទៅរៀនយឺតបាត់ទៅហើយ។"
+                }
+            },
+            {
+                id: 4,
+                title: "ការសួរថ្លៃទំនិញ និងតថ្លៃ (물건 가격 묻기)",
+                category: "basic",
+                dialogues: [
+                    { speaker: "A", kr: "아주머니, 이 신선한 사과는 한 개에 얼마예요?", phonetic: "អា-ជូ-ម៉ូ-នី, អ៊ី ស៊ិន-សន់-ហាន់ សា-ក្វា-នឺន ហាន់ គែ-អេ អុល-ម៉ា-យេ-យ៉ូ?", kh: "អ្នកមីង តើផ្លែប៉ោមស្រស់ៗនេះមួយគ្រាប់តម្លៃប៉ុន្មានដែរ?" },
+                    { speaker: "B", kr: "그 사과는 정말 달고 맛있어요. 한 개에 삼천 원이에요.", phonetic: "그 사과는 정말 달고 맛있어요. 한 개에 삼천 원이에요.", kh: "ផ្លែប៉ោមនោះគឺផ្អែម និងឆ្ងាញ់ខ្លាំងណាស់។ មួយគ្រាប់តម្លៃ ៣,០០០ វ៉ុន។" },
+                    { speaker: "A", kr: "어머, 생각보다 조금 비싸네요. 많이 사면 할인해 주시나요?", phonetic: "어머, 생각보다 조금 비싸네요. 많이 사면 할인해 주시나요?", kh: "អូហូ ហាក់ដូចជាថ្លៃជាងការគិតបន្តិចហើយ។ បើខ្ញុំទិញច្រើន តើមានការបញ្ចុះតម្លៃឱ្យដែរទេ?" },
+                    { speaker: "B", kr: "그럼요, 다섯 개 이상 사시면 사천 원 깎아 줄게요.", phonetic: "그럼요, 다섯 개 이상 사시면 사천 원 깎아 줄게요.", kh: "ប្រាកដជាបានតើស! ប្រសិនបើទិញចាប់ពី ៥ គ្រាប់ឡើងទៅ ខ្ញុំនឹងបញ្ចុះតម្លៃឱ្យ ៤,០០០ វ៉ុន។" },
+                    { speaker: "A", kr: "그럼 다섯 개 주세요. 카드 결제도 가능한가요?", phonetic: "그럼 다섯 개 주세요. 카드 결제도 가능한가요?", kh: "អញ្ចឹងសុំយក ៥ គ្រាប់មក។ តើអាចទូទាត់ប្រាក់តាមកាតបានដែរឬទេ?" },
+                    { speaker: "B", kr: "네, 카드도 되고 현금으로 하시면 깎아 드려요.", phonetic: "네, 카드도 되고 현금으로 하시면 깎아 드려요.", kh: "ចាស បានទាំងពីរ។ ប៉ុន្តែបើទូទាត់ជាប្រាក់សុទ្ធ ខ្ញុំនឹងបញ្ចុះតម្លៃបន្ថែមឱ្យទៀត។" },
+                    { speaker: "A", kr: "그럼 현금으로 할게요. 여기 만 원짜리 두 장 있습니다.", phonetic: "그럼 현금으로 할게요. 여기 만 원짜리 두 장 있습니다.", kh: "អញ្ចឹងខ្ញុំសុំបង់ជាប្រាក់សុទ្ធវិញ។ នេះក្រដាស ១ម៉ឺនវ៉ុន ២សន្លឹកបាទ។" },
+                    { speaker: "B", kr: "네, 감사합니다. 여기 거스름돈 사천 원 받으세요.", phonetic: "네, 감사합니다. 여기 거스름돈 사천 원 받으세요.", kh: "ចាស អរគុណច្រើន។ នេះលុយអាប់ចំនួន ៤,០០០ វ៉ុនចាស។" }
+                ],
+                vocab: [
+                    { word: "비싸다", meaning: "ថ្លៃ (expensive)" },
+                    { word: "깎아 주다", meaning: "បញ្ចុះតម្លៃ/ចុះថ្លៃឱ្យ" },
+                    { word: "카드 결제", meaning: "ការទូទាត់តាមកាត" }
+                ],
+                grammar: {
+                    structure: "V + 아/어 주다 (ធ្វើអ្វីមួយជូន... / ឱ្យ...)",
+                    explanation: "ប្រើដើម្បីបង្ហាញពីការធ្វើសកម្មភាពណាមួយដើម្បីជាប្រយោជន៍ ឬផ្តល់ជំនួយដល់អ្នកដទៃ។",
+                    example_kr: "가격을 좀 깎아 주세요.",
+                    example_kh: "សុំជួយបញ្ចុះតម្លៃបន្តិចមកបាទ។"
+                }
+            },
+            {
+                id: 5,
+                title: "ពណ៌ដែលចូលចិត្ត និងការទិញខោអាវ (좋아하는 색깔)",
+                category: "basic",
+                dialogues: [
+                    { speaker: "A", kr: "손님, 혹시 특별히 찾으시는 색깔의 옷이 있으신가요?", phonetic: "손님, 혹시 특별히 찾으시는 색깔의 옷이 있으신가요?", kh: "អតិថិជន តើលោកស្រីកំពុងតែស្វែងរកខោអាវដែលមានពណ៌ពិសេសណាមួយមែនទេ?" },
+                    { speaker: "B", kr: "저는 보통 파란색을 좋아하는데, 밝은 파란색 옷을 보고 싶어요.", phonetic: "저는 보통 파란색을 좋아하는데, 밝은 파란색 옷을 보고 싶어요.", kh: "ជាធម្មតាខ្ញុំចូលចិត្តពណ៌ខៀវ ប៉ុន្តែខ្ញុំចង់មើលខោអាវដែលមានពណ៌ខៀវស្រាល ឬភ្លឺបន្តិច។" },
+                    { speaker: "A", kr: "이쪽에 이번 주에 새로 들어온 파란색 티셔츠가 있습니다.", phonetic: "이쪽에 이번 주에 새로 들어온 파란색 티셔츠가 있습니다.", kh: "នៅខាងនេះមានអាវយឺតពណ៌ខៀវដែលទើបតែចូលថ្មីនៅក្នុងសប្តាហ៍នេះបាទ។" },
+                    { speaker: "B", kr: "와, 디자인이 정말 마음에 드네요. 다른 어두운 색깔도 있나요?", phonetic: "와, 디자인이 정말 마음에 드네요. 다른 어두운 색깔도 있나요?", kh: "វ៉ាវ! ការរចនា (Design) ពិតជាត្រូវចិត្តខ្ញុំខ្លាំងណាស់។ តើមានពណ៌ងងឹតផ្សេងទៀតដែរឬទេ?" },
+                    { speaker: "A", kr: "네, 검은색과 네이비색도 있으니 편하게 입어보세요.", phonetic: "네, 검은색과 네이비색도 있으니 편하게 입어보세요.", kh: "បាទ មានទាំងពណ៌ខ្មៅ និងពណ៌ខៀវចាស់ (Navy) ផងដែរ។ លោកស្រីអាចសាកល្បងពាក់មើលបានតាមសម្រួល។" },
+                    { speaker: "B", kr: "고마워요. 일단 파란색이랑 검은색 두 개 다 입어볼게요.", phonetic: "고마워요. 일단 파란색이랑 검은색 두 개 다 입어볼게요.", kh: "អរគុណច្រើន។ ជាដំបូងខ្ញុំសុំសាកល្បងពាក់ទាំងពណ៌ខៀវ និងពណ៌ខ្មៅទាំងពីរតែម្ដង។" },
+                    { speaker: "A", kr: "탈의실은 오른쪽에 마련되어 있으니 편히 이용하세요.", phonetic: "탈의실은 오른쪽에 마련되어 있으니 편히 이용하세요.", kh: "បន្ទប់សាកខោអាវគឺស្ថិតនៅខាងស្តាំដៃ លោកស្រីអាចប្រើប្រាស់បានតាមសម្រួលចាស។" },
+                    { speaker: "B", kr: "네, 입어보고 어떤 게 저한테 잘 어울리는지 볼게요.", phonetic: "네, 입어보고 어떤 게 저한테 잘 어울리는지 볼게요.", kh: "ចាស ខ្ញុំសុំពាក់សាកល្បងសិន ដើម្បីមើលថាតើមួយណាវាសាកសមនឹងខ្ញុំជាង។" }
+                ],
+                vocab: [
+                    { word: "마음에 들다", meaning: "ពេញចិត្ត/ត្រូវចិត្ត" },
+                    { word: "어둡다", meaning: "ងងឹត" },
+                    { word: "입어보다", meaning: "សាកល្បងពាក់/ស្លៀក" }
+                ],
+                grammar: {
+                    structure: "A/V + (으)ㄴ/는데 (ប៉ុន្តែ... / ហើយ... / ខណៈពេល...)",
+                    explanation: "ប្រើដើម្បីភ្ជាប់ប្រយោគពីរដោយបង្ហាញពីការប្រៀបធៀប បដិសេធ ឬផ្តល់ព័ត៌មានបន្ថែមជា background មុននឹងនិយាយប្រយោគបន្ទាប់។",
+                    example_kr: "배가 고픈데 밥 먹으러 가요.",
+                    example_kh: "ខ្ញុំឃ្លានបាយណាស់ តោះទៅញ៉ាំអីទៅ។"
+                }
+            },
+            {
+                id: 6,
+                title: "ការសួរថ្ងៃកំណើត និងការរៀបចំកម្មវិធី (생일 묻기)",
+                category: "basic",
+                dialogues: [
+                    { speaker: "A", kr: "지수 씨, 혹시 다가오는 생일이 정확히 언제예요?", phonetic: "지수 씨, 혹시 다가오는 생일이 정확히 언제예요?", kh: "អ្នកនាង ជីស៊ូ តើថ្ងៃកំណើតដែលជិតមកដល់នេះ គឺចំថ្ងៃណាពិតប្រាកដដែរ?" },
+                    { speaker: "B", kr: "제 생일은 다음 달인 7월 15일이에요. 왜 물어보세요?", phonetic: "제 생일은 다음 달인 7월 15일이에요. 왜 물어보세요?", kh: "ថ្ងៃកំណើតរបស់ខ្ញុំគឺនៅថ្ងៃទី ១៥ ខែកក្កដា ខែក្រោយនេះឯង។ ហេតុអ្វីបានជាសួរខ្ញុំអញ្ចឹង?" },
+                    { speaker: "A", kr: "생일에 다 같이 모여서 파티를 하려고 계획 중이거든요.", phonetic: "생일에 다 같이 모여서 파티를 하려고 계획 중이거든요.", kh: "គឺដោយសារតែខ្ញុំកំពុងតែរៀបចំផែនការ ដើម្បីជួបជុំគ្នាធ្វើកម្មវិធីខួបកំណើតឱ្យអ្នកហ្នឹងណា។" },
+                    { speaker: "B", kr: "정말요? 그렇게 신경 써주시다니 정말 감동이에요.", phonetic: "정말요? 그렇게 신경 써주시다니 정말 감동이에요.", kh: "ពិតមែនហ្ហេ៎? លោកយកចិត្តទុកដាក់នឹងខ្ញុំដល់ថ្នាក់នេះ ពិតជាធ្វើឱ្យខ្ញុំរំភើបចិត្តខ្លាំងណាស់។" },
+                    { speaker: "A", kr: "아니요, 당연히 축하해 드려야죠. 케이크는 어떤 거 좋아하세요?", phonetic: "아니요, 당연히 축하해 드려야죠. 케이크는 어떤 거 좋아하세요?", kh: "មិនអីទេ ពួកយើងពិតជាត្រូវតែចូលរួមអបអរសាទរហើយ។ តើអ្នកចូលចិត្តនំខេកប្រភេទណាដែរ?" },
+                    { speaker: "B", kr: "저는 너무 단 것보다 치즈 케이크를 아주 좋아해요.", phonetic: "저는 너무 단 것보다 치즈 케이크를 아주 좋아해요.", kh: "ខ្ញុំមិនសូវចូលចិត្តនំផ្អែមខ្លាំងទេ គឺចូលចិត្តនំខេកឈីស (Cheese Cake) ខ្លាំងណាស់។" },
+                    { speaker: "A", kr: "좋네요. 생일에 맛있는 케이크랑 선물을 꼭 준비해 갈게요.", phonetic: "좋네요. 생일에 맛있는 케이크랑 선물을 꼭 준비해 갈게요.", kh: "អូ ល្អណាស់! នៅថ្ងៃខួបកំណើត ខ្ញុំនឹងត្រៀមនំខេកឆ្ងាញ់ៗ និងកាដូយ៉ាងពិសេសទៅជូនអ្នក។" },
+                    { speaker: "B", kr: "정말 감사합니다. 기대 많이 하고 있을게요!", phonetic: "정말 감사합니다. 기대 많이 하고 있을게요!", kh: "អរគុណខ្លាំងណាស់បាទ។ ខ្ញុំនឹងរង់ចាំមើលកម្មវិធីនោះយ៉ាងអន្ទះសារ!" }
+                ],
+                vocab: [
+                    { word: "다가오다", meaning: "ជិតមកដល់/ខិតជិតមកដល់" },
+                    { word: "신경 쓰다", meaning: "យកចិត្តទុកដាក់/ខ្វល់ខ្វាយ" },
+                    { word: "감동", meaning: "រំភើបចិត្ត/ប៉ះពាល់អារម្មណ៍" }
+                ],
+                grammar: {
+                    structure: "V + (으)려고 계획 중이다 (កំពុងតែរៀបចំផែនការដើម្បី...)",
+                    explanation: "ទម្រង់ផ្សំឡើងពី `-(으)려고` (ដើម្បីបំណង) និង `계획 중이다` (កំពុងរៀបចំគម្រោង) ដើម្បីបង្ហាញបំណងជាក់លាក់នាពេលអនាគត។",
+                    example_kr: "한국에 유학을 가려고 계획 중이에요.",
+                    example_kh: "ខ្ញុំកំពុងតែរៀបចំគម្រោងការដើម្បីទៅរៀនបន្តនៅប្រទេសកូរ៉េ។"
+                }
+            },
+            {
+                id: 7,
+                title: "អាហារដែលអាលែកហ្ស៊ី និងការកុម្ម៉ង់អាហារ (알레르기)",
+                category: "basic",
+                dialogues: [
+                    { speaker: "A", kr: "민우 씨, 오늘 저녁식사로 신선한 해물탕 어때요?", phonetic: "민우 씨, 오늘 저녁식사로 신선한 해물탕 어때요?", kh: "លោក មីនអ៊ូ តើសម្រាប់អាហារពេលល្ងាចថ្ងៃនេះ ញ៉ាំស៊ុបគ្រឿងសមុទ្រស្រស់ៗ (Haemultang) យ៉ាងម៉េចដែរ?" },
+                    { speaker: "B", kr: "아, 죄송해요. 제가 갑각류 알레르기가 심하게 있거든요.", phonetic: "아, 죄송해요. 제가 갑각류 알레르기가 심하게 있거든요.", kh: "អូ សុំទោសផងបាទ។ គឺខ្ញុំមានអាលែកហ្ស៊ីជាមួយសត្វសំបក (បង្គា ក្ដាម ល។) ធ្ងន់ធ្ងរខ្លាំងណាស់។" },
+                    { speaker: "A", kr: "아, 정말요? 미리 물어보지 못해서 정말 미안해요.", phonetic: "아, 정말요? 미리 물어보지 못해서 정말 미안해요.", kh: "អូ ពិតមែនហ្ហេ៎? ខ្ញុំសុំទោសពិតមែនដែលមិនបានសួរនាំលោកជាមុន។" },
+                    { speaker: "B", kr: "아니요, 괜찮아요. 대신 맛있는 삼겹살을 먹으러 가요.", phonetic: "아니요, 괜찮아요. 대신 맛있는 삼겹살을 먹으러 가요.", kh: "មិនអីទេបាទ មិនអីទេ។ ជាការជំនួសវិញ ពួកយើងទៅញ៉ាំសាច់ជ្រូកបីជាន់អាំង (Samgyeopsal) ឆ្ងាញ់ៗវិញទៅ។" },
+                    { speaker: "A", kr: "좋아요! 삼겹살 맛집을 제가 알고 있으니 거기로 가요.", phonetic: "좋아요! 삼겹살 맛집을 제가 알고 있으니 거기로 가요.", kh: "ល្អណាស់! ខ្ញុំស្គាល់ហាងសាច់ជ្រូកបីជាន់ដ៏ល្បី និងឆ្ងាញ់មួយកន្លែង តោះពួកយើងទៅទីនោះ។" },
+                    { speaker: "B", kr: "감사해요. 덕분에 오늘 저녁은 아주 안전하고 맛있겠네요.", phonetic: "감사해요. 덕분에 오늘 저녁은 아주 안전하고 맛있겠네요.", kh: "អរគុណច្រើន។ ដោយសារតែលោក អាហារល្ងាចនេះច្បាស់ជាមានសុវត្ថិភាព និងឆ្ងាញ់ខ្លាំងណាស់ហើយ។" },
+                    { speaker: "A", kr: "주문할 때 이모님께 상추도 많이 달라고 부탁해 드릴게요.", phonetic: "주문할 때 이모님께 상추도 많이 달라고 부탁해 드릴게요.", kh: "ពេលកុម្ម៉ង់អាហារ ខ្ញុំនឹងជួយប្រាប់អ្នកមីងឱ្យថែមបន្លែសាលាដ (상추) ឱ្យបានច្រើនៗជូនលោក។" },
+                    { speaker: "B", kr: "아주 든든하고 좋네요. 빨리 배 터지게 먹어보고 싶어요.", phonetic: "아주 든든하고 좋네요. 빨리 배 터지게 먹어보고 싶어요.", kh: "ស្ដាប់ទៅកក់ក្ដៅ និងល្អណាស់។ ខ្ញុំចង់ប្រញាប់ទៅញ៉ាំឱ្យឆ្អែតតឹងពោះតែម្ដង!" }
+                ],
+                vocab: [
+                    { word: "갑각류", meaning: "សត្វមានសំបក (បង្គា ក្ដាម គ្រំ)" },
+                    { word: "대신", meaning: "ជំនួសវិញ" },
+                    { word: "맛집", meaning: "ហាងអាហារឆ្ងាញ់/ល្បី" }
+                ],
+                grammar: {
+                    structure: "N + 대신에 (ជំនួសឱ្យ... / ជាការជំនួសវិញ)",
+                    explanation: "ប្រើដើម្បីបង្ហាញពីការជំនួសទីតាំង វត្ថុ ឬសកម្មភាពមួយដោយរបស់មួយផ្សេងទៀត។",
+                    example_kr: "커피 대신에 녹차를 마셨어요.",
+                    example_kh: "ខ្ញុំបានផឹកតែបៃតងជំនួសឱ្យកាហ្វេ។"
+                }
+            },
+            {
+                id: 8,
+                title: "ការណាត់ជួបញ៉ាំបាយថ្ងៃត្រង់ (점심 약속)",
+                category: "inter",
+                dialogues: [
+                    { speaker: "A", kr: "벌써 점심시간이네요. 오늘 같이 밥 먹으러 갈래요?", phonetic: "벌써 점심시간이네요. 오늘 같이 밥 먹으러 갈래요?", kh: "ដល់ម៉ោងញ៉ាំបាយថ្ងៃត្រង់បាត់ទៅហើយតើស។ តើថ្ងៃនេះចង់ទៅញ៉ាំបាយជាមួយគ្នាទេ?" },
+                    { speaker: "B", kr: "좋아요! 오늘 날씨가 꽤 쌀쌀하니까 뜨거운 국물 요리를 먹고 싶어요.", phonetic: "좋아요! 오늘 날씨가 꽤 쌀쌀하니까 뜨거운 국물 요리를 먹고 싶어요.", kh: "ល្អណាស់បាទ! ដោយសារថ្ងៃនេះធាតុអាកាសត្រជាក់បង្គួរ ខ្ញុំចង់ញ៉ាំម្ហូបដែលមានទឹកស៊ុបក្តៅៗ។" },
+                    { speaker: "A", kr: "그럼 회사 근처에 새로 생긴 갈비탕 집은 어때요?", phonetic: "그럼 회사 근처에 새로 생긴 갈비탕 집은 어때요?", kh: "អញ្ចឹងចុះហាងស៊ុបឆ្អឹងជំនីគោ (Galbitang) ដែលទើបតែបើកថ្មីនៅជិតក្រុមហ៊ុនយើង យ៉ាងម៉េចដែរ?" },
+                    { speaker: "B", kr: "아, 거기 들어봤어요. 갈 때 사람이 많아서 줄을 서야 할지도 몰라요.", phonetic: "아, 거기 들어봤어요. 갈 때 사람이 많아서 줄을 서야 할지도 몰라요.", kh: "អូ ខ្ញុំធ្លាប់ឮពីហាងនោះដែរ។ ពេលទៅដល់ ព្រោះតែមានមនុស្សច្រើន ពួកយើងប្រហែលជាត្រូវឈរតម្រង់ជួរក៏មិនដឹង។" },
+                    { speaker: "A", kr: "그러면 지금 바로 나가서 빨리 자리를 잡는 게 좋겠어요.", phonetic: "그러면 지금 바로 나가서 빨리 자리를 잡는 게 좋겠어요.", kh: "បើអញ្ចឹងពួកយើងត្រូវតែចេញទៅឥឡូវនេះភ្លាម ដើម្បីទៅរកកន្លែងអង្គុយឱ្យបានលឿន ទើបជាការល្អ។" },
+                    { speaker: "B", kr: "네, 얼른 갑시다. 배가 너무 고파서 쓰러질 것 같아요.", phonetic: "네, 얼른 갑시다. 배가 너무 고파서 쓰러질 것 같아요.", kh: "បាទ តោះប្រញាប់ទៅ។ ខ្ញុំឃ្លានបាយខ្លាំងណាស់ ស្ទើរតែធ្លាក់ខ្យល់ទៅហើយ។" },
+                    { speaker: "A", kr: "바람이 차니까 겉옷을 꼭 챙겨서 입고 나오세요.", phonetic: "바람이 차니까 겉옷을 꼭 챙겨서 입고 나오세요.", kh: "ដោយសារតែខាងក្រៅខ្យល់ត្រជាក់ខ្លាំង សូមកុំភ្លេចយកអាវក្រៅមកពាក់ផងណា។" },
+                    { speaker: "B", kr: "따뜻한 충고 고마워요. 준비 다 됐으니 이제 나갑시다.", phonetic: "따뜻한 충고 고마워요. 준비 다 됐으니 이제 나갑시다.", kh: "អរគុណសម្រាប់ការបារម្ភ និងដាស់តឿនដ៏កក់ក្តៅ។ ខ្ញុំត្រៀមខ្លួនរួចរាល់ហើយ តោះពួកយើងចេញទៅ។" }
+                ],
+                vocab: [
+                    { word: "쌀쌀하다", meaning: "ត្រជាក់ស្រេប/ត្រជាក់បង្គួរ" },
+                    { word: "줄을 서다", meaning: "ឈរតម្រង់ជួរ" },
+                    { word: "얼른", meaning: "យ៉ាងលឿន/ភ្លាមៗ" }
+                ],
+                grammar: {
+                    structure: "V + (으)ㄹ지도 모르다 (ប្រហែលជា... ក៏ថាបាន)",
+                    explanation: "ប្រើដើម្បីបង្ហាញការសន្មតពីលទ្ធភាព ឬព្រឹត្តិការណ៍ដែលមិនប្រាកដប្រជានាពេលអនាគត ឬបច្ចុប្បន្ន។",
+                    example_kr: "오후에 비가 올지도 몰라요.",
+                    example_kh: "ពេលរសៀលប្រហែលជាអាចមានភ្លៀងធ្លាក់ក៏ថាបាន។"
+                }
+            },
+            {
+                id: 9,
+                title: "ការសុំខ្ចីរបស់របរក្នុងការិយាល័យ (물건 빌리기)",
+                category: "inter",
+                dialogues: [
+                    { speaker: "A", kr: "대리님, 갑자기 회의에 들어가야 하는데 볼펜을 두고 왔어요.", phonetic: "대리님, 갑자기 회의에 들어가야 하는데 볼펜을 두고 왔어요.", kh: "លោកប្រធានរង ស្រាប់តែខ្ញុំត្រូវចូលប្រជុំជាបន្ទាន់ ប៉ុន្តែខ្ញុំបានភ្លេចយកប៊ិចមកបាត់ទៅហើយ។" },
+                    { speaker: "B", kr: "아, 그래요? 여기 책상 위에 제 여분의 펜이 있으니까 쓰세요.", phonetic: "아, 그래요? 여기 책상 위에 제 여분의 펜이 있으니까 쓰세요.", kh: "អូ អញ្ចឹងហ្ហេ៎? នៅលើតុនេះមានប៊ិចសម្រាប់សៀគួររបស់ខ្ញុំ លោកយកទៅប្រើចុះ。" },
+                    { speaker: "A", kr: "정말 감사합니다. 회의 끝나자마자 바로 가져다드릴게요.", phonetic: "정말 감사합니다. 회의 끝나자마자 바로 가져다드릴게요.", kh: "អរគុណលោកប្រធានរងពិតមែន។ ពេលប្រជុំចប់ភ្លាម ខ្ញុំនឹងយកមកប្រគល់ជូនវិញភ្លាម។" },
+                    { speaker: "B", kr: "급하게 돌려주지 않아도 되니까 편하게 쓰세요.", phonetic: "급하게 돌려주지 않아도 되니까 편하게 쓰세요.", kh: "មិនបាច់ប្រញាប់យកមកសងវិញក៏បានដែរ លោកប្រើប្រាស់តាមសម្រួលចុះ។" },
+                    { speaker: "A", kr: "다행이네요. 혹시 노트 패드도 하나만 빌릴 수 있을까요?", phonetic: "다행이네요. 혹시 노트 패드도 하나만 빌릴 수 있을까요?", kh: "សំណាងល្អហើយ។ តើខ្ញុំអាចសុំខ្ចីសៀវភៅកត់ត្រា (Note Pad) មួយក្បាលផងបានទេ?" },
+                    { speaker: "B", kr: "그럼요, 서랍 첫 번째 칸을 열면 새 공책이 들어 있어요.", phonetic: "그럼요, 서랍 첫 번째 칸을 열면 새 공책이 들어 있어요.", kh: "បានតើស! បើកថតតុជួរទីមួយទៅ នោះនឹងឃើញមានសៀវភៅសរសេរថ្មីនៅក្នុងនោះហើយ។" },
+                    { speaker: "A", kr: "정말 세심하게 챙겨주셔서 진심으로 고맙습니다.", phonetic: "정말 세심하게 챙겨주셔서 진심으로 고맙습니다.", kh: "លោកពិតជាយោគយល់ និងយកចិត្តទុកដាក់ខ្ពស់ណាស់ ខ្ញុំសុំអរគុណពីចិត្តពិតមែន។" },
+                    { speaker: "B", kr: "동료끼리 돕는 건 당연하죠. 회의 열심히 하고 오세요.", phonetic: "동료끼리 돕는 건 당연하죠. 회의 열심히 하고 오세요.", kh: "ការជួយគ្នាទៅវិញទៅមករវាងសហការី គឺជារឿងធម្មតាទេបាទ។ សូមចូលរួមប្រជុំឱ្យបានល្អណា!" }
+                ],
+                vocab: [
+                    { word: "여분", meaning: "របស់សៀគួរ/របស់លើស" },
+                    { word: "서랍 칸", meaning: "ជួរថតតុ" },
+                    { word: "동료", meaning: "សហការី/មិត្តរួមការងារ" }
+                ],
+                grammar: {
+                    structure: "V + ឃឹត-ណា-ជា-ម៉ា-ជា (ភ្លាមៗបន្ទាប់ពី...)",
+                    explanation: "ប្រើដើម្បីបង្ហាញថាសកម្មភាពនៅក្នុងប្រយោគទីពីរបានកើតឡើងភ្លាមៗ បន្ទាប់ពីសកម្មភាពទីមួយបានបញ្ចប់រួចរាល់។",
+                    example_kr: "집에 도착하자마자 잠을 잤어요.",
+                    example_kh: "គ្រាន់តែទៅដល់ផ្ទះភ្លាម ខ្ញុំក៏គេងលក់ភ្លាមតែម្តង។"
+                }
+            },
+            {
+                id: 10,
+                title: "ការសុំឱ្យគេជួយថតរូបឱ្យ (사진 찍기)",
+                category: "inter",
+                dialogues: [
+                    { speaker: "A", kr: "저기요, 대단히 죄송하지만 사진 한 장만 찍어주실 수 있을까요?", phonetic: "저기요, 대단히 죄송하지만 사진 한 장만 찍어주실 수 있을까요?", kh: "អធ្យាស្រ័យ សុំទោសដែលរំខាន តើលោកអាចជួយថតរូបឱ្យពួកយើងមួយសន្លឹកបានទេ?" },
+                    { speaker: "B", kr: "아, 네! 물론이죠. 어떤 구도로 찍어드릴까요?", phonetic: "아, 네! 물론이죠. 어떤 구도로 찍어드릴까요?", kh: "អូ បាទ បានតើស! តើចង់ឱ្យខ្ញុំថតប្លង់បែបណាដែរ?" },
+                    { speaker: "A", kr: "배경에 저 큰 탑이 다 나오게 가로로 찍어주세요.", phonetic: "배경에 저 큰 탑이 다 나오게 가로로 찍어주세요.", kh: "សូមជួយថតជាប្លង់ផ្តេក ដោយឱ្យឃើញជាប់កំពូលប្រាសាទដ៏ធំនោះទាំងមូលនៅខាងក្រោយផង។" },
+                    { speaker: "B", kr: "네, 확인했습니다. 하나, 둘, 셋 하면 찍을게요. 웃으세요!", phonetic: "네, 확인했습니다. 하나, 둘, 셋 하면 찍을게요. 웃으세요!", kh: "បាទ យល់ហើយ។ រាប់ មួយ ពីរ បី ខ្ញុំថតហើយណា។ សូមញញឹម!" },
+                    { speaker: "A", kr: "한 장만 더 세로로 전신이 나오게 부탁드려도 될까요?", phonetic: "한 장만 더 세로로 전신이 나오게 부탁드려도 될까요?", kh: "តើអាចសុំមួយសន្លឹកទៀតជាប្លង់បញ្ឈរឱ្យឃើញពេញមួយតួខ្លួនបានដែរឬទេ?" },
+                    { speaker: "B", kr: "그럼요, 자 다시 찍습니다. 비율이 아주 좋게 잘 나왔어요.", phonetic: "그럼요, 자 다시 찍습니다. 비율이 아주 좋게 잘 나왔어요.", kh: "បានតើស! តោះ ថតម្តងទៀត។ រូបរាងចេញមកសមសួន និងស្អាតខ្លាំងណាស់។" },
+                    { speaker: "A", kr: "우와! 진짜 마음에 드네요. 사진 솜씨가 정말 대단하십니다.", phonetic: "우와! 진짜 마음에 드네요. 사진 솜씨가 정말 대단하십니다.", kh: "វ៉ាវ! ពិតជាត្រូវចិត្តរបស់ខ្ញុំខ្លាំងណាស់។ ជំនាញថតរូបរបស់លោកពិតជាអស្ចារ្យមែន។" },
+                    { speaker: "B", kr: "마음에 드신다니 다행이네요. 여행 좋은 추억 많이 만드세요.", phonetic: "마음에 드신다니 다행이네요. 여행 좋은 추억 많이 만드세요.", kh: "ឮថាលោកត្រូវចិត្តបែបនេះ ខ្ញុំពិតជាសប្បាយចិត្តណាស់។ សូមឱ្យការធ្វើដំណើរនេះទទួលបានការចងចាំល្អៗច្រើនណា។" }
+                ],
+                vocab: [
+                    { word: "구도", meaning: "ប្លង់/សមាមាត្ររូបភាព" },
+                    { word: "전신", meaning: "ពេញមួយតួខ្លួន (whole body)" },
+                    { word: "솜씨", meaning: "ជំនាញ/ស្នាដៃ" }
+                ],
+                grammar: {
+                    structure: "V + (으)실 수 있을까요? (តើលោកអាច... បានដែរឬទេ?)",
+                    explanation: "ទម្រង់សំណួរបង្ហាញការគួរសមខ្ពស់បំផុត (Polite request) ប្រើសួរដើម្បីស្នើសុំជំនួយពីអ្នកដទៃ។",
+                    example_kr: "이 서류를 읽어주실 수 있을까요?",
+                    example_kh: "តើលោកអាចជួយអានឯកសារនេះបន្តិចបានដែរឬទេ?"
+                }
+            },
+            {
+                id: 11,
+                title: "ការបាត់ទូរស័ព្ទ និងការស្វែងរក (핸드폰 분실)",
+                category: "inter",
+                dialogues: [
+                    { speaker: "A", kr: "어떡하죠? 가방을 아무리 뒤져도 핸드폰이 안 보여요.", phonetic: "어떡하죠? 가방을 아무리 뒤져도 핸드폰이 안 보여요.", kh: "តើគួរបែបណាទៅ? ខ្ញុំកូររកក្នុងកាបូបអស់ហើយ ក៏នៅតែរកទូរស័ព្ទដៃមិនឃើញសោះ។" },
+                    { speaker: "B", kr: "진정하시고 마지막으로 전화를 사용한 곳이 어디였어요?", phonetic: "진정하시고 마지막으로 전화를 사용한 곳이 어디였어요?", kh: "សូមចិត្តត្រជាក់សិន។ តើកន្លែងចុងក្រោយដែលលោកប្រើប្រាស់ទូរស័ព្ទគឺនៅឯណា?" },
+                    { speaker: "A", kr: "제 생각에는 아까 점심을 먹었던 식당 테이블 위에 둔 것 같아요.", phonetic: "제 생각에는 아까 점심을 먹었던 식당 테이블 위에 둔 것 같아요.", kh: "ខ្ញុំគិតថាប្រហែលជាភ្លេចទុកនៅលើតុក្នុងហាងបាយដែលពួកយើងញ៉ាំអម្បាញ់មិញហ្នឹងហើយ។" },
+                    { speaker: "B", kr: "그럼 제가 한 번 전화를 걸어볼 테니까 소리를 잘 들어보세요.", phonetic: "그럼 제가 한 번 전화를 걸어볼 테니까 소리를 잘 들어보세요.", kh: "អញ្ចឹងចាំខ្ញុំសាកតេទៅលេខលោកមើល៍ សូមលោកស្តាប់សម្លេងកណ្ដឹងឱ្យច្បាស់ណា។" },
+                    { speaker: "A", kr: "아! 진동 소리가 들려요. 소파 틈 사이에 끼어 있었네요.", phonetic: "아! 진동 소리가 들려요. 소파 틈 사이에 끼어 있었네요.", kh: "អូ! ខ្ញុំឮសម្លេងញ័រហើយ។ វាគៀបនៅក្នុងចន្លោះសាឡុងសោះ!" },
+                    { speaker: "B", kr: "정말 다행이에요. 잃어버린 줄 알고 깜짝 놀랐잖아요.", phonetic: "정말 다행이에요. 잃어버린 줄 알고 깜짝 놀랐잖아요.", kh: "ពិតជាសំណាងល្អមែន。 ខ្ញុំស្មានតែបាត់មែនទែន ធ្វើឱ្យខ្ញុំភ័យស្លន់ស្លោអស់ហើយ។" },
+                    { speaker: "A", kr: "네, 대리님 덕분에 빨리 찾을 수 있었어요. 정말 감사합니다.", phonetic: "네, 대리님 덕분에 빨리 찾을 수 있었어요. 정말 감사합니다.", kh: "បាទ ដោយសារតែលោកប្រធានរងជួយ ទើបខ្ញុំស្វែងរកវាឃើញលឿនបែបនេះ។ អរគុណខ្លាំងណាស់បាទ។" },
+                    { speaker: "B", kr: "아니요, 이제는 가방에 꼭 잘 챙겨 넣고 다니세요.", phonetic: "아니요, 이제는 가방에 꼭 잘 챙겨 넣고 다니세요.", kh: "មិនអីទេបាទ ចាប់ពីពេលនេះទៅ ត្រូវយកចិត្តទុកដាក់ទុកដាក់វាចូលក្នុងកាបូបឱ្យបានត្រឹមត្រូវណា។" }
+                ],
+                vocab: [
+                    { word: "진정하다", meaning: "ស្ងប់ចិត្ត/ចិត្តត្រជាក់" },
+                    { word: "소파 틈", meaning: "ចន្លោះសាឡុង" },
+                    { word: "깜짝 놀라다", meaning: "ភ័យស្លន់ស្លោ/ភ្ញាក់ព្រើត" }
+                ],
+                grammar: {
+                    structure: "V + -(으)ㄴ/는 줄 알았다 (ស្មានតែ... មែនទែន / គិតថា...)",
+                    explanation: "ប្រើដើម្បីបង្ហាញថាអ្នកនិយាយបានស្មានខុស ឬមានការសន្មតខុសពីការពិតជាក់ស្តែង។",
+                    example_kr: "비가 오는 줄 알았어요.",
+                    example_kh: "ខ្ញុំស្មានតែមានភ្លៀងធ្លាក់មែនទែន (តាមពិតអត់ទេ)។"
+                }
+            },
+            {
+                id: 12,
+                title: "ការប្រាប់ពីការមកយឺត និងស្ទះចរាចរណ៍ (지각 알리기)",
+                category: "inter",
+                dialogues: [
+                    { speaker: "A", kr: "부장님, 정말 죄송하지만 오늘 출근길에 차가 너무 많이 막힙니다.", phonetic: "부장님, 정말 죄송하지만 오늘 출근길에 차가 너무 많이 막힙니다.", kh: "លោកប្រធាន ពិតជាសុំទោសខ្លាំងណាស់ ថ្ងៃនេះតាមផ្លូវមកធ្វើការ ឡានស្ទះខ្លាំងណាស់បាទ។" },
+                    { speaker: "B", kr: "아, 월요일이라서 더 심한가 보네요. 지금 어디쯤 오고 있어요?", phonetic: "아, 월요일이라서 더 심한가 보네요. 지금 어디쯤 오고 있어요?", kh: "អូ ព្រោះតែជាថ្ងៃច័ន្ទទើបវាស្ទះខ្លាំងបែបនេះឯង។ តើឥឡូវមកដល់ម្តុំណាហើយ?" },
+                    { speaker: "A", kr: "지하철역 부근인데, 약 20분 정도 늦을 것 같습니다.", phonetic: "지하철역 부근인데, 약 20분 정도 늦을 것 같습니다.", kh: "ឥឡូវខ្ញុំនៅម្តុំស្ថានីយ៍រថភ្លើងក្រោមដី ប្រហែលជាត្រូវយឺត ២០ នាទីហើយបាទ។" },
+                    { speaker: "B", kr: "알겠습니다. 서두르지 말고 안전하게 운전해서 오세요.", phonetic: "알겠습니다. 서두르지 말고 안전하게 운전해서 오세요.", kh: "ខ្ញុំយល់ហើយ។ មិនបាច់ប្រញាប់ពេកទេ ធ្វើដំណើរដោយសុវត្ថិភាពមកចុះ។" },
+                    { speaker: "A", kr: "네, 배려해 주셔서 감사합니다. 도착하는 대로 바로 보고드리겠습니다.", phonetic: "네, 배려해 주셔서 감사합니다. 도착하는 대로 바로 보고드리겠습니다.", kh: "បាទ អរគុណចំពោះការយោគយល់។ កាលណាទៅដល់ភ្លាម ខ្ញុំនឹងរាយការណ៍ជូនភ្លាម។" },
+                    { speaker: "B", kr: "네, 천천히 오세요. 급한 서류는 제가 먼저 확인하고 있을게요.", phonetic: "네, 천천히 오세요. 급한 서류는 제가 먼저 확인하고 있을게요.", kh: "បាទ មកសន្សឹមៗចុះ។ ឯកសារបន្ទាន់ចាំខ្ញុំជួយពិនិត្យមើលជាមុនឱ្យ។" },
+                    { speaker: "A", kr: "정말 감사합니다. 다음부터는 꼭 더 일찍 출발하겠습니다.", phonetic: "정말 감사합니다. 다음부터는 꼭 더 일찍 출발하겠습니다.", kh: "សូមអរគុណលោកប្រធានខ្លាំងណាស់។ ចាប់ពីពេលក្រោយទៅ ខ្ញុំនឹងចេញដំណើរពីផ្ទះឱ្យបានលឿនជាងនេះ។" },
+                    { speaker: "B", kr: "일찍 출발해도 차가 막히면 어쩔 수 없지요. 조심히 와요.", phonetic: "일찍 출발해도 차가 막히면 어쩔 수 없지요. 조심히 와요.", kh: "ទោះជាចេញដំណើរលឿន ប៉ុន្តែបើស្ទះចរាចរណ៍ ក៏គ្មានវិធីណាជៀសរួចដែរ។ ធ្វើដំណើរដោយប្រុងប្រយ័ត្នចុះ។" }
+                ],
+                vocab: [
+                    { word: "출근길", meaning: "ផ្លូវធ្វើដំណើរទៅធ្វើការ" },
+                    { word: "배려", meaning: "ការយោគយល់/ការគិតគូរ" },
+                    { word: "대로", meaning: "ភ្លាមៗបន្ទាប់ពី (as soon as)" }
+                ],
+                grammar: {
+                    structure: "V + -는 대로 (ភ្លាមៗនៅពេលដែល... / ឱ្យតែ...)",
+                    explanation: "ប្រើដើម្បីបង្ហាញថាសកម្មភាពនៅក្នុងប្រយោគទីពីរនឹងចាប់ផ្តើមភ្លាមៗ នៅពេលដែលសកម្មភាពទីមួយត្រូវបានបញ្ចប់។",
+                    example_kr: "도착하는 대로 전화해 주세요.",
+                    example_kh: "កាលណាទៅដល់ភ្លាម សូមតេមកខ្ញុំភ្លាមណា។"
+                }
+            },
+            {
+                id: 13,
+                title: "ការសុំជំនួយការងារ និងការបែងចែកភារកិច្ច (도움 요청)",
+                category: "inter",
+                dialogues: [
+                    { speaker: "A", kr: "영민 씨, 혹시 지금 바쁜 일 하시는 중인가요?", phonetic: "영민 씨, 혹시 지금 바쁜 일 하시는 중인가요?", kh: "លោក យ៉ង់មីន តើឥឡូវនេះលោកកំពុងតែធ្វើការងាររវល់ខ្លាំងមែនទេ?" },
+                    { speaker: "B", kr: "아니요, 방금 보고서를 제출해서 조금 여유가 있어요.", phonetic: "아니요, 방금 보고서를 제출해서 조금 여유가 있어요.", kh: "ទេបាទ ខ្ញុំទើបតែដាក់របាយការណ៍រួចរាល់ ដូចនេះរាងទំនេរដកដង្ហើមបន្តិចហើយ។" },
+                    { speaker: "A", kr: "다행이네요. 이 프로젝트 분석 서류 정리 좀 도와줄 수 있나요?", phonetic: "다행이네요. 이 프로젝트 분석 서류 정리 좀 도와줄 수 있나요?", kh: "សំណាងល្អណាស់។ តើអាចជួយខ្ញុំរៀបចំឯកសារវិភាគគម្រោងការងារនេះបន្តិចបានទេ?" },
+                    { speaker: "B", kr: "그럼요, 어떤 부분을 중점적으로 정리하면 될까요?", phonetic: "그럼요, 어떤 부분을 중점적으로 정리하면 될까요?", kh: "បានតើស! តើចង់ឱ្យខ្ញុំជួយរៀបចំផ្ដោតលើចំណុចណាជាសំខាន់ដែរ?" },
+                    { speaker: "A", kr: "지난달 매출 데이터 부분만 통계표로 만들어 주시면 돼요.", phonetic: "지난달 매출 데이터 부분만 통계표로 만들어 주시면 돼요.", kh: "គឺគ្រាន់តែជួយរៀបចំទិន្នន័យនៃការលក់កាលពីខែមុន ឱ្យចេញជាតារាងស្ថិតិតែប៉ុណ្នោះ។" },
+                    { speaker: "B", kr: "네, 어렵지 않은 일이니까 지금 바로 시작하겠습니다.", phonetic: "네, 어렵지 않은 일이니까 지금 바로 시작하겠습니다.", kh: "បាទ វាមិនពិបាកពេកទេ ចាំខ្ញុំចាប់ផ្ដើមធ្វើជូនលោកពីឥឡូវនេះភ្លាម។" },
+                    { speaker: "A", kr: "정말 고마워요. 영민 씨 덕분에 오늘 야근을 피할 수 있겠어요.", phonetic: "정말 고마워요. 영민 씨 덕분에 오늘 야근을 피할 수 있겠어요.", kh: "អរគុណខ្លាំងណាស់។ ដោយសារតែបានលោក យ៉ង់មីន ជួយ ថ្ងៃនេះខ្ញុំច្បាស់ជាមិនបាច់ធ្វើការថែមម៉ោងយប់ (Overtime) ទៀតហើយ។" },
+                    { speaker: "B", kr: "별말씀을요. 업무가 많을 때는 서로 돕는 게 당연하죠.", phonetic: "별말씀을요. 업무가 많을 때는 서로 돕는 게 당연하죠.", kh: "មិនអីទេបាទ។ ពេលដែលការងារច្រើន ពួកយើងត្រូវតែជួយគ្នាទៅវិញទៅមកជារឿងធម្មតា។" }
+                ],
+                vocab: [
+                    { word: "제출하다", meaning: "ដាក់ស្នើ/ប្រគល់ជូន (submit)" },
+                    { word: "중점적", meaning: "ផ្ដោតសំខាន់" },
+                    { word: "야근", meaning: "ការងារថែមម៉ោងយប់" }
+                ],
+                grammar: {
+                    structure: "V + -는 중이다 (កំពុងតែស្ថិតក្នុងសកម្មភាព...)",
+                    explanation: "ប្រើដើម្បីបញ្ជាក់ថាសកម្មភាពណាមួយកំពុងតែបន្តដំណើរការយ៉ាងសកម្មនៅឡើយក្នុងខណៈពេលនិយាយ។",
+                    example_kr: "지금 일하는 중이니까 나중에 연락해요.",
+                    example_kh: "ឥឡូវខ្ញុំកំពុងតែធ្វើការងារល្មម ដូចនេះចាំទាក់ទងមកពេលក្រោយណា។"
+                }
+            },
+            {
+                id: 14,
+                title: "ការសុំឱ្យនិយាយយឺតៗ និងការពន្យល់ម្តងទៀត (천천히 말하기)",
+                category: "inter",
+                dialogues: [
+                    { speaker: "A", kr: "팀장님, 죄송하지만 제가 한국말을 배운 지 얼마 안 되어서요.", phonetic: "팀장님, 죄송하지만 제가 한국말을 배운 지 얼마 안 되어서요.", kh: "លោកប្រធានក្រុម សុំទោសផងបាទ គឺមកពីខ្ញុំទើបតែរៀនភាសាកូរ៉េបានមិនទាន់យូរប៉ុន្មានទេ។" },
+                    { speaker: "B", kr: "아, 제가 말이 너무 빨랐나요? 미처 생각하지 못했네요.", phonetic: "아, 제가 말이 너무 빨랐나요? 미처 생각하지 못했네요.", kh: "អូ តើខ្ញុំនិយាយលឿនពេកមែនទេ? ខ្ញុំអត់បានគិតដល់ចំណុចនេះសោះ។" },
+                    { speaker: "A", kr: "네, 조금만 더 천천히 말씀해 주시면 감사하겠습니다.", phonetic: "네, 조금만 더 천천히 말씀해 주시면 감사하겠습니다.", kh: "បាទ ប្រសិនបើលោកអាចជួយនិយាយយឺតៗជាងនេះបន្តិច ខ្ញុំនឹងដឹងគុណខ្លាំងណាស់។" },
+                    { speaker: "B", kr: "알겠어요. 방금 드린 설명 중에서 이해가 안 된 부분이 있나요?", phonetic: "알겠어요. 방금 드린 설명 중에서 이해가 안 된 부분이 있나요?", kh: "ខ្ញុំយល់ហើយ។ ក្នុងចំណោមការពន្យល់អម្បាញ់មិញ តើមានកន្លែងណាដែលលោកមិនទាន់យល់ទេ?" },
+                    { speaker: "A", kr: "업무 일정 변경 과정이 정확히 어떻게 되는지 잘 모르겠습니다.", phonetic: "업무 일정 변경 과정이 정확히 어떻게 되는지 잘 모르겠습니다.", kh: "គឺត្រង់ដំណាក់កាលនៃការផ្លាស់ប្តូរកាលវិភាគការងារ ខ្ញុំមិនសូវយល់ច្បាស់លាស់សោះបាទ。" },
+                    { speaker: "B", kr: "괜찮아요. 제가 종이에 적으면서 다시 한 번 설명해 줄게요.", phonetic: "괜찮아요. 제가 종이에 적으면서 다시 한 번 설명해 줄게요.", kh: "មិនអីទេ។ ចាំខ្ញុំសរសេរនៅលើក្រដាសបណ្តើរ ពន្យល់លោកម្តងទៀតបណ្តើរចុះណា។" },
+                    { speaker: "A", kr: "직접 쓰시면서 설명해 주시니까 아주 명확하게 와닿아요.", phonetic: "직접 쓰시면서 설명해 주시니까 아주 명확하게 와닿아요.", kh: "ដោយសារតែមានលោកសរសេរពន្យល់ផ្ទាល់បែបនេះ ធ្វើឱ្យខ្ញុំងាយយល់ និងចងចាំបានច្បាស់ល្អណាស់។" },
+                    { speaker: "B", kr: "이해했다니 기쁘네요. 공부하다가 막히면 언제든 물어봐요.", phonetic: "이해했다니 기쁘네요. 공부하다가 막히면 언제든 물어봐요.", kh: "ឮថាយល់បែបនេះខ្ញុំសប្បាយចិត្តណាស់។ ប្រសិនបើរៀន ឬធ្វើការទៅមានទាល់ត្រង់ណា អាចសួរខ្ញុំបានគ្រប់ពេល។" }
+                ],
+                vocab: [
+                    { word: "배운 지", meaning: "រៀនបានរយៈពេល..." },
+                    { word: "미처", meaning: "គិតមិនដល់ជាមុន" },
+                    { word: "명확하게", meaning: "យ៉ាងច្បាស់លាស់ល្អ" }
+                ],
+                grammar: {
+                    structure: "V + -(으)ㄴ 지 + Time (ចាប់តាំងពីបានធ្វើ... មក)",
+                    explanation: "ប្រើដើម្បីបង្ហាញពីការឆ្លងកាត់រយៈពេលជាក់លាក់ណាមួយ បន្ទាប់ពីសកម្មភាពណាមួយបានបញ្ចប់រួចរាល់។",
+                    example_kr: "한국에 온 지 1년이 되었어요.",
+                    example_kh: "ខ្ញុំបានមកដល់ប្រទេសកូរ៉េអស់រយៈពេល ១ ឆ្នាំហើយ។"
+                }
+            },
+            {
+                id: 15,
+                title: "ការសួរយោបល់ និងការបញ្ចេញមតិលើការងារ (의견 묻기)",
+                category: "advanced",
+                dialogues: [
+                    { speaker: "A", kr: "선생님, 이번 제 결과물에 대해 솔직한 의견이 궁금합니다.", phonetic: "선생님, 이번 제 결과물에 대해 솔직한 의견이 궁금합니다.", kh: "លោកគ្រូ ខ្ញុំចង់ដឹងពីមតិយោបល់ដ៏ស្មោះត្រង់របស់លោកគ្រូចំពោះលទ្ធផលការងាររបស់ខ្ញុំលើកនេះណាស់បាទ។" },
+                    { speaker: "B", kr: "전체적으로 아주 훌륭하지만, 서론 부분이 약간 장황한 것 같아요.", phonetic: "전체적으로 아주 훌륭하지만, 서론 부분이 약간 장황한 것 같아요.", kh: "ជារួមគឺធ្វើបានល្អខ្លាំងណាស់ ប៉ុន្តែត្រង់ផ្នែកសេចក្តីផ្តើម ហាក់ដូចជារៀបរាប់វែងអន្លាយបន្តិចហើយ។" },
+                    { speaker: "A", kr: "아, 핵심 위주로 좀 더 간결하게 수정하는 게 좋을까요?", phonetic: "아, 핵심 위주로 좀 더 간결하게 수정하는 게 좋을까요?", kh: "អូ តើខ្ញុំគួរតែកែសម្រួលវាដោយផ្ដោតលើចំណុចស្នូលឱ្យកាន់តែខ្លីខ្លឹមវិញ ទើបល្អមែនទេបាទ?" },
+                    { speaker: "B", kr: "네, 쓸데없는 문장들을 지우면 가독성이 훨씬 좋아질 겁니다.", phonetic: "네, 쓸데없는 문장들을 지우면 가독성이 훨씬 좋아질 겁니다.", kh: "បាទ ពិតហើយ។ បើលុបប្រយោគដែលមិនសូវសំខាន់ចេញ នោះវានឹងងាយស្រួលអានជាងមុនឆ្ងាយណាស់។" },
+                    { speaker: "A", kr: "의견 감사합니다. 조언해 주신 대로 즉시 고치겠습니다.", phonetic: "의견 감사합니다. 조언해 주신 대로 즉시 고치겠습니다.", kh: "អរគុណសម្រាប់មតិយោបល់។ ខ្ញុំនឹងធ្វើការកែសម្រួលភ្លាមៗតាមការណែនាំរបស់លោកគ្រូ។" },
+                    { speaker: "B", kr: "수정본을 다 만들면 저에게 제일 먼저 다시 보여주세요.", phonetic: "수정본을 다 만들면 저에게 제일 먼저 다시 보여주세요.", kh: "កាលណាធ្វើការកែសម្រួលរួចរាល់ហើយ សូមយកមកឱ្យខ្ញុំមើលមុនគេម្តងទៀតណា។" },
+                    { speaker: "A", kr: "네, 오늘 밤 안으로 빠르게 피드백 반영을 끝내겠습니다.", phonetic: "네, 오늘 밤 안으로 빠르게 피드백 반영을 끝내겠습니다.", kh: "បាទ ខ្ញុំនឹងបញ្ចប់ការកែសម្រួលស្រូបយកមតិកែលម្អរបស់លោកគ្រូឱ្យបានលឿនបំផុតនៅក្នុងយប់នេះ។" },
+                    { speaker: "B", kr: "너무 무리하지 마세요. 완성도가 높은 게 더 중요하니까요.", phonetic: "너무 무리하지 마세요. 완성도가 높은 게 더 중요하니까요.", kh: "កុំធ្វើការបង្ខំ ឬសម្រុកខ្លាំងពេកណា។ គុណភាព និងភាពល្អឥតខ្ចោះនៃស្នាដៃការងារ គឺវាសំខាន់ជាងល្បឿនទៅទៀត។" }
+                ],
+                vocab: [
+                    { word: "장황하다", meaning: "វែងអន្លាយ/វែងអន្លង់អន្លោច" },
+                    { word: "가독성", meaning: "ភាពងាយស្រួលក្នុងការអាន" },
+                    { word: "완성도", meaning: "កម្រិតនៃភាពពេញលេញ/ល្អឥតខ្ចោះ" }
+                ],
+                grammar: {
+                    structure: "A/V + -(으)ㄴ/는 것 같다 (ហាក់ដូចជា... / គិតថា...)",
+                    explanation: "ប្រើដើម្បីបញ្ចេញមតិយោបល់ ការសន្មត ឬការវាយតម្លៃណាមួយដោយទន់ភ្លន់ និងមិនសូវជាដាច់ខាតពេក។",
+                    example_kr: "한국어 공부는 참 재미있는 것 같아요.",
+                    example_kh: "ការសិក្សាភាសាកូរ៉េហាក់ដូចជាពិតជាសប្បាយណាស់។"
+                }
+            },
+            {
+                id: 16,
+                title: "ភាពមិនសមហេតុផលនៃតម្លៃទំនិញ (말이 안 되는 상황)",
+                category: "advanced",
+                dialogues: [
+                    { speaker: "A", kr: "이번 하도급 견적서를 검토해 봤는데, 금액이 전혀 말이 안 됩니다.", phonetic: "이번 하도급 견적서를 검토해 봤는데, 금액이 전혀 말이 안 됩니다.", kh: "ខ្ញុំបានពិនិត្យមើលតម្លៃម៉ៅការបន្តលើកនេះហើយ តួលេខគឺមិនសមហេតុផលទាល់តែសោះបាទ។" },
+                    { speaker: "B", kr: "무슨 문제가 있나요? 원자재 가격 상승 폭을 반영한 수치인데요.", phonetic: "무슨 문제가 있나요? 원자재 가격 상승 폭을 반영한 수치인데요.", kh: "តើមានបញ្ហាអ្វីមែនទេ? នេះគឺជាតួលេខដែលផ្អែកលើការឡើងថ្លៃនៃវត្ថុធាតុដើមរួចរាល់ហើយតើ។" },
+                    { speaker: "A", kr: "아무리 그렇다고 해도 시장 평균보다 50%나 더 비쌉니다.", phonetic: "아무리 그렇다고 해도 시장 평균보다 50%나 더 비쌉니다.", kh: "ទោះជាយ៉ាងណាក៏ដោយ វានៅតែថ្លៃជាងតម្លៃទីផ្សារមធ្យមរហូតដល់ទៅ ៥០% ឯណោះបាទ។" },
+                    { speaker: "B", kr: "아, 그 정도 가격 격차가 발생하는 줄은 몰랐습니다.", phonetic: "아, 그 정도 가격 격차가 발생하는 줄은 몰랐습니다.", kh: "អូ ខ្ញុំមិនបានដឹងថាវាមានគម្លាតតម្លៃខុសគ្នាខ្លាំងរហូតដល់ថ្នាក់នោះសោះ។" },
+                    { speaker: "A", kr: "네, 이대로는 결재를 올릴 수 없으니 견적을 다시 조정해 주세요.", phonetic: "네, 이대로는 결재를 올릴 수 없으니 견적을 다시 조정해 주세요.", kh: "បាទ បើនៅតែបែបនេះខ្ញុំមិនអាចដាក់ស្នើសុំការអនុម័តបានទេ សូមជួយសម្រួលតម្លៃឡើងវិញម្តងទៀត។" },
+                    { speaker: "B", kr: "알겠습니다. 하도급 업체와 조속히 연락해서 재조정하겠습니다.", phonetic: "알겠습니다. 하도급 업체와 조속히 연락해서 재조정하겠습니다.", kh: "ខ្ញុំយល់ហើយ។ ខ្ញុំនឹងទាក់ទងទៅខាងម៉ៅការបន្តជាបន្ទាន់ ដើម្បីរៀបចំសម្រួលតម្លៃឡើងវិញ។" },
+                    { speaker: "A", kr: "네, 마감 기한이 얼마 남지 않았으니 신속하게 처리해 주세요.", phonetic: "네, 마감 기한이 얼마 남지 않았으니 신속하게 처리해 주세요.", kh: "បាទ ព្រោះតែពេលវេលាកំណត់ចុងក្រោយនៅសល់មិនយូរទេ សូមជួយរៀបចំកិច្ចការនេះឱ្យបានលឿនបំផុតផង។" },
+                    { speaker: "B", kr: "지체 없이 진행하겠습니다. 결과가 나오는 대로 연락드릴게요.", phonetic: "지체 없이 진행하겠습니다. 결과가 나오는 대로 연락드릴게요.", kh: "ខ្ញុំនឹងចាត់ចែងភ្លាមៗដោយគ្មានការពន្យារពេលឡើយ។ កាលណាទទួលបានលទ្ធផលភ្លាម ខ្ញុំនឹងទាក់ទងទៅលោកភ្លាម។" }
+                ],
+                vocab: [
+                    { word: "하도급", meaning: "ការម៉ៅការបន្ត (Subcontract)" },
+                    { word: "격차", meaning: "គម្លាតខុសគ្នា" },
+                    { word: "조속히", meaning: "ជាបន្ទាន់/យ៉ាងលឿន" }
+                ],
+                grammar: {
+                    structure: "V + -(으)ល-ស៊ូ-បា-គេ-អប់-ដា (គ្មានជម្រើសក្រៅពី... / មានតែត្រូវ...)",
+                    explanation: "ប្រើដើម្បីបង្ហាញថាមិនមានវិធី ឬដំណោះស្រាយផ្សេងទៀតណាមួយ ក្រៅពីការធ្វើសកម្មភាពនេះឡើយ។",
+                    example_kr: "차가 밀리니까 지하철을 탈 수밖에 없어요.",
+                    example_kh: "ដោយសារតែស្ទះឡានខ្លាំង ពួកយើងគ្មានជម្រើសអ្វីក្រៅពីជិះរថភ្លើងក្រោមដីឡើយ។"
+                }
+            },
+            {
+                id: 17,
+                title: "ការពន្យារពេលប្រជុំ និងការផ្លាស់ប្តូរកាលវិភាគ (회의 연기)",
+                category: "advanced",
+                dialogues: [
+                    { speaker: "A", kr: "과장님, 오늘 오후 3시로 예정된 거래처 회의 일정이 어떻게 되었나요?", phonetic: "과장님, 오늘 오후 3시로 예정된 거래처 회의 일정이 어떻게 되었나요?", kh: "លោកប្រធានការិយាល័យ តើកិច្ចប្រជុំជាមួយអតិថិជនដែលបានគ្រោងទុកនៅម៉ោង ៣ រសៀលនេះ យ៉ាងណាដែរហើយ?" },
+                    { speaker: "B", kr: "상대방 회사 대표님께 급한 출장이 생겨서 부득이하게 내일로 연기되었습니다.", phonetic: "상대방 회사 대표님께 급한 출장이 생겨서 부득이하게 내일로 연기되었습니다.", kh: "គឺដោយសារតែខាងនាយកក្រុមហ៊ុនដៃគូមានការចុះបេសកកម្មបន្ទាន់ ទើបត្រូវបង្ខំចិត្តពន្យារពេលទៅថ្ងៃស្អែកវិញបាទ។" },
+                    { speaker: "A", kr: "아, 그렇군요. 그러면 내일 정확히 몇 시에 만나는 건가요?", phonetic: "아, 그렇군요. 그러면 내일 정확히 몇 시에 만나는 건가요?", kh: "អូ អញ្ចឹងទេហ្ហេ៎។ បើអញ្ចឹងថ្ងៃស្អែកពួកយើងត្រូវជួបគ្នានៅម៉ោងប៉ុន្មានពិតប្រាកដដែរ?" },
+                    { speaker: "B", kr: "상대 측에서 내일 오전 10시가 괜찮다고 알려왔어요.", phonetic: "상대 측에서 내일 오전 10시가 괜찮다고 알려왔어요.", kh: "ខាងដៃគូគេបានប្រាប់មកថា នៅម៉ោង ១០ ព្រឹកថ្ងៃស្អែក គឺពួកគេអាចសម្រួលបាន។" },
+                    { speaker: "A", kr: "다행이네요. 그럼 회의 자료 수정본을 오늘까지 마무리해야겠네요.", phonetic: "다행이네요. 그럼 회의 자료 수정본을 오늘까지 마무리해야겠네요.", kh: "សំណាងល្អហើយ។ បើអញ្ចឹងខ្ញុំត្រូវតែបញ្ចប់ការកែសម្រួលឯកសារប្រជុំឱ្យរួចរាល់ត្រឹមថ្ងៃនេះហើយតើស។" },
+                    { speaker: "B", kr: "네, 서류 정리가 끝나는 대로 저한테 보내주시면 검토해 볼게요.", phonetic: "네, 서류 정리가 끝나는 대로 저한테 보내주시면 검토해 볼게요.", kh: "បាទ កាលណាស្រាវជ្រាវ និងរៀបចំឯកសាររួចរាល់ហើយ សូមផ្ញើមកខ្ញុំដើម្បីជួយពិនិត្យមើលឱ្យ។" },
+                    { speaker: "A", kr: "네, 알겠습니다. 검토 파일은 오후 5시 전까지 꼭 발송하겠습니다.", phonetic: "네, 알겠습니다. 검토 파일은 오후 5시 전까지 꼭 발송하겠습니다.", kh: "បាទ ខ្ញុំយល់ហើយ។ ឯកសារសម្រាប់ពិនិត្យ ខ្ញុំនឹងផ្ញើជូនលោកឱ្យបានមុនម៉ោង ៥ ល្ងាចនេះឱ្យបាន។" },
+                    { speaker: "B", kr: "좋아요, 꼼꼼하게 일 처리 해줘서 항상 믿음이 가요.", phonetic: "좋아요, 꼼꼼하게 일 처리 해줘서 항상 믿음이 가요.", kh: "ល្អណាស់! ដោយសារតែលោកធ្វើការងារបានល្អិតល្អន់ និងប្រុងប្រយ័ត្នជានិច្ច ធ្វើឱ្យខ្ញុំតែងតែមានទំនុកចិត្តខ្ពស់។" }
+                ],
+                vocab: [
+                    { word: "부득이하게", meaning: "ដោយជៀសមិនរួច/ដោយបង្ខំចិត្ត" },
+                    { word: "거래처", meaning: "ដៃគូជំនួញ/អតិថិជន" },
+                    { word: "발송하다", meaning: "ផ្ញើចេញ/បញ្ជូនទៅ (send/dispatch)" }
+                ],
+                grammar: {
+                    structure: "V + -아/어 놓다 (រក្សាទុកឱ្យនៅក្នុងសភាព... / ទុកជាមុន)",
+                    explanation: "ប្រើប្រាស់ដើម្បីបង្ហាញពីការរៀបចំទុកជាមុន ឬការរក្សាទុកស្ថានភាពណាមួយឱ្យនៅថេរដដែល បន្ទាប់ពីសកម្មភាពបានបញ្ចប់។",
+                    example_kr: "내일 발표 자료를 준비해 놓았어요.",
+                    example_kh: "ខ្ញុំបានត្រៀមឯកសារសម្រាប់ឡើងនិយាយថ្ងៃស្អែកទុកជាមុនរួចរាល់ហើយ។"
+                }
+            },
+            {
+                id: 18,
+                title: "ឯកសារជិតផុតកំណត់ និងការរៀបចំទិដ្ឋាការ (계약 만료)",
+                category: "advanced",
+                dialogues: [
+                    { speaker: "A", kr: "지우 씨, 노동 계약과 비자 기간이 다음 달이면 만료될 것 같아요.", phonetic: "지우 씨, 노동 계약과 비자 기간이 다음 달이면 만료될 것 같아요.", kh: "អ្នកនាង ជីអ៊ូ កិច្ចសន្យាការងារ និងទិដ្ឋាការ (Visa) របស់អ្នក ហាក់ដូចជានឹងត្រូវផុតកំណត់នៅខែក្រោយនេះហើយ។" },
+                    { speaker: "B", kr: "네, 저도 확인해 보니 기간이 한 달밖에 남지 않았더라고요.", phonetic: "네, 저도 확인해 보니 기간이 한 달밖에 남지 않았더라고요.", kh: "ចាស បន្ទាប់ពីខ្ញុំពិនិត្យមើលទៅ ឃើញថារយៈពេលនៅសល់មិនដល់មួយខែផងបាទ។" },
+                    { speaker: "A", kr: "네, 연장하려면 행정 서류 처리에 시간이 꽤 걸리니 빨리 준비하세요.", phonetic: "네, 연장하려면 행정 서류 처리에 시간이 꽤 걸리니 빨리 준비하세요.", kh: "ចាស បើចង់ពន្យារពេល ព្រោះតែការចាត់ចែងឯកសាររដ្ឋបាលត្រូវចំណាយពេលយូរគួរសម ដូចនេះត្រូវតែប្រញាប់រៀបចំទៅ។" },
+                    { speaker: "B", kr: "당장 이번 주 안으로 연장 신청서와 구비 서류를 제출하겠습니다.", phonetic: "당장 이번 주 안으로 연장 신청서와 구비 서류를 제출하겠습니다.", kh: "ខ្ញុំនឹងដាក់លិខិតសុំពន្យារពេល និងឯកសារតម្រូវឱ្យបានរួចរាល់នៅក្នុងសប្តាហ៍នេះភ្លាមបាទ។" },
+                    { speaker: "A", kr: "준비 과정에서 제 서명이 필요한 서류가 있으면 언제든 말씀해 주세요.", phonetic: "준비 과정에서 제 서명이 필요한 서류가 있으면 언제든 말씀해 주세요.", kh: "ក្នុងពេលរៀបចំ ប្រសិនបើមានឯកសារណាដែលត្រូវការហត្ថលេខារបស់ខ្ញុំ លោកអាចប្រាប់ខ្ញុំបានគ្រប់ពេល។" },
+                    { speaker: "B", kr: "친절하게 챙겨주셔서 진심으로 감사합니다. 큰 도움이 되었습니다.", phonetic: "친절하게 챙겨주셔서 진심으로 감사합니다. 큰 도움이 되었습니다.", kh: "អរគុណពិតមែនចំពោះការយកចិត្តទុកដាក់ និងជួយរំលឹកខ្ញុំ។ វាពិតជាបានជួយសម្រាលការងារខ្ញុំបានច្រើនណាស់។" },
+                    { speaker: "A", kr: "새로 갱신된 비자가 나오면 복사본을 인사팀에 꼭 제출해 주세요.", phonetic: "새로 갱신된 비자가 나오면 복사본을 인사팀에 꼭 제출해 주세요.", kh: "នៅពេលដែលទទួលបានទិដ្ឋាការដែលបានកែប្រែថ្មីរួចរាល់ហើយ សូមយកច្បាប់ថតចម្លងមកប្រគល់ឱ្យផ្នែករដ្ឋបាលបុគ្គលិកផងណា។" },
+                    { speaker: "B", kr: "네, 비자를 발급받는 즉시 신속히 제출하도록 하겠습니다.", phonetic: "네, 비자를 발급받는 즉시 신속히 제출하도록 하겠습니다.", kh: "បាទ កាលណាខ្ញុំទទួលបានទិដ្ឋាការភ្លាម ខ្ញុំនឹងយកមកប្រគល់ជូនជាប្រញាប់ភ្លាមតែម្តង។" }
+                ],
+                vocab: [
+                    { word: "만료되다", meaning: "ផុតកំណត់/អស់សុពលភាព" },
+                    { word: "구비 서류", meaning: "ឯកសារតម្រូវ/ឯកសារភ្ជាប់" },
+                    { word: "발급받다", meaning: "ទទួលបានការចេញឱ្យ (be issued)" }
+                ],
+                grammar: {
+                    structure: "V + -도록 하다 (សូមព្យាយាម... ឱ្យបាន / ធ្វើឱ្យប្រាកដថា...)",
+                    explanation: "ប្រើដើម្បីបញ្ជា ឬណែនាំអ្នកដទៃឱ្យអនុវត្តការងារអ្វីមួយប្រកបដោយការខិតខំប្រឹងប្រែង។",
+                    example_kr: "내일 늦지 않도록 하세요.",
+                    example_kh: "ស្អែកសូមធ្វើឱ្យប្រាកដថា កុំមកយឺតឱ្យសោះណា។"
+                }
+            },
+            {
+                id: 19,
+                title: "ការធ្វើបុណ្យសព និងការរំលែកទុក្ខ (장례식 치르기)",
+                category: "advanced",
+                dialogues: [
+                    { speaker: "A", kr: "상복을 검은색으로 맞춰 입으셨네요. 무슨 안 좋은 일이라도 있으신가요?", phonetic: "상복을 검은색으로 맞춰 입으셨네요. 무슨 안 좋은 일이라도 있으신가요?", kh: "ឃើញលោកស្លៀកពាក់ខោអាវកាន់ទុក្ខពណ៌ខ្មៅបែបនេះ តើមានរឿងមិនល្អណាមួយកើតឡើងមែនទេបាទ?" },
+                    { speaker: "B", kr: "아, 제 아버지가 어제 돌아가셔서 장례식을 치러야 합니다.", phonetic: "아, 제 아버지가 어제 돌아가셔서 장례식을 치러야 합니다.", kh: "អូ បាទ គឺឪពុករបស់ខ្ញុំបានទទួលមរណភាពកាលពីម្សិលមិញ ដូចនេះខ្ញុំត្រូវរៀបចំពិធីបុណ្យសពឱ្យគាត់។" },
+                    { speaker: "A", kr: "아이구, 정말 안타까운 소식이네요. 삼가 고인의 명복을 빕니다.", phonetic: "아이구, 정말 안타까운 소식이네요. 삼가 고인의 명복을 빕니다.", kh: "អូហូ! ពិតជាដំណឹងដ៏គួរឱ្យសោកស្តាយខ្លាំងណាស់។ សូមចូលរួមរំលែកទុក្ខយ៉ាងក្រៀមក្រំចំពោះសពផងបាទ។" },
+                    { speaker: "B", kr: "위로해 주셔서 감사합니다. 기독교식 장례라서 마음이 조금 차분하네요.", phonetic: "위로해 주셔서 감사합니다. 기독교식 장례라서 마음이 조금 차분하네요.", kh: "អរគុណសម្រាប់ការចូលរួមរំលែកទុក្ខ។ ដោយសារតែពិធីបុណ្យសពធ្វើឡើងតាមបែបគ្រិស្តសាសនា ដូចនេះអារម្មណ៍របស់ខ្ញុំរាងធូរស្រាល និងស្ងប់ចិត្តបន្តិចហើយ។" },
+                    { speaker: "A", kr: "장례식장은 어디인가요? 제가 저녁에 조문을 가고 싶어서요.", phonetic: "장례식장은 어디인가요? 제가 저녁에 조문을 가고 싶어서요.", kh: "តើពិធីបុណ្យសពរៀបចំឡើងនៅឯណាដែរ? គឺល្ងាចនេះខ្ញុំចង់ទៅចូលរួមគោរពសពបាទ។" },
+                    { speaker: "B", kr: "서울병원 장례식장 3호실입니다. 와주신다면 큰 힘이 될 것 같습니다.", phonetic: "서울병원 장례식장 3호실입니다. 와주신다면 큰 힘이 될 것 같습니다.", kh: "គឺនៅបន្ទប់លេខ ៣ នៃផ្ទះបុណ្យសពមន្ទីរពេទ្យសេអ៊ូល។ ប្រសិនបើលោកអញ្ជើញទៅដល់ នោះច្បាស់ជាការលើកទឹកចិត្តដ៏ធំធេងសម្រាប់ខ្ញុំហើយ។" },
+                    { speaker: "A", kr: "장례식장에 갈 때 지켜야 할 특별한 예절이 있을까요?", phonetic: "장례식장에 갈 때 지켜야 할 특별한 예절이 있을까요?", kh: "តើមានច្បាប់ទម្លាប់ ឬមរយាទពិសេសណាមួយដែលខ្ញុំគួរដឹង និងគោរពតាមពេលទៅដល់ទីនោះទេ?" },
+                    { speaker: "B", kr: "검은색 계통 of 단정한 옷을 입고 오시면 충분합니다. 다른 건 괜찮아요.", phonetic: "검은색 계통의 단정한 옷을 입고 오시면 충분합니다. 다른 건 괜찮아요.", kh: "គ្រាន់តែស្លៀកពាក់ខោអាវដែលមានរបៀបរៀបរយជាពណ៌ខ្មៅ ឬពណ៌ងងឹត គឺគ្រប់គ្រាន់ណាស់ហើយបាទ ក្រៅពីនេះគ្មានអ្វីគួរឱ្យបារម្ភទេ។" }
+                ],
+                vocab: [
+                    { word: "장례식", meaning: "ពិធីបុណ្យសព (funeral)" },
+                    { word: "삼가 고인의 명복을 빕니다", meaning: "សូមចូលរួមរំលែកទុក្ខយ៉ាងក្រៀមក្រំចំពោះសព" },
+                    { word: "조문", meaning: "ការចូលរួមគោរពសព/បុណ្យសព" }
+                ],
+                grammar: {
+                    structure: "삼가 고인의 명복을 빕니다 (សូមចូលរួមរំលែកទុក្ខយ៉ាងក្រៀមក្រំ)",
+                    explanation: "ឃ្លាគួរសមផ្លូវការកម្រិតខ្ពស់បំផុតដែលមិនអាចខ្វះបានសម្រាប់ប្រើប្រាស់ក្នុងកម្មវិធីបុណ្យសពកូរ៉េ ដើម្បីគោរពវិញ្ញាណក្ខន្ធអ្នកដែលបានចែកឋាន។",
+                    example_kr: "진심으로 애도하며 삼가 고인의 명복을 빕니다.",
+                    example_kh: "ខ្ញុំសូមចូលរួមគោរពមរណទុក្ខ និងបន់ស្រន់ឱ្យវិញ្ញាណក្ខន្ធលោកបានទៅកាន់សុគតិភព។"
+                }
+            },
+            {
+                id: 20,
+                title: "ការអរគុណចំពោះការខិតខំ និងការលាគ្នាទៅផ្ទះ (수고하셨습니다)",
+                category: "advanced",
+                dialogues: [
+                    { speaker: "A", kr: "여러분, 오늘 하루 동안 기획안 회의 하느라 정말 수고 많으셨습니다.", phonetic: "여러분, 오늘 하루 동안 기획안 회의 하느라 정말 수고 많으셨습니다.", kh: "អ្នកទាំងអស់គ្នា ពេញមួយថ្ងៃនេះសម្រាប់ការប្រជុំពិភាក្សាលើគម្រោងការងារ ពិតជាបានខិតខំប្រឹងប្រែងខ្លាំងណាស់។" },
+                    { speaker: "B", kr: "팀장님도 오늘 피드백 주시느라 정말 고생하셨습니다.", phonetic: "팀장님도 오늘 피드백 주시느라 정말 고생하셨습니다.", kh: "លោកប្រធានក្រុមដូចគ្នាដែរ ថ្ងៃនេះពិតជាហត់នឿយខ្លាំងណាស់ក្នុងការផ្តល់មតិកែលម្អការងារដល់ពួកយើង។" },
+                    { speaker: "A", kr: "덕분에 훌륭한 결과물이 나왔으니 이제 기분 좋게 퇴근합시다.", phonetic: "덕분에 훌륭한 결과물이 나왔으니 이제 기분 좋게 퇴근합시다.", kh: "ដោយសារតែអ្នកទាំងអស់គ្នា ពួកយើងទទួលបានលទ្ធផលការងារដ៏ល្អ ដូចនេះពេលនេះយើងអាចត្រឡប់ទៅផ្ទះដោយសប្បាយចិត្តហើយ។" },
+                    { speaker: "B", kr: "네, 내일부터는 주말이니까 다들 푹 쉬고 월요일에 봐요.", phonetic: "네, 내일부터는 주말이니까 다들 푹 쉬고 월요일에 봐요.", kh: "បាទ ចាប់ពីថ្ងៃស្អែកជាថ្ងៃឈប់សម្រាកចុងសប្តាហ៍ហើយ ដូចនេះសូមសម្រាកឱ្យបានពេញលេញ ហើយជួបគ្នានៅថ្ងៃច័ន្ទ។" },
+                    { speaker: "A", kr: "네, 남은 업무는 제가 마무리할 테니 모두 안녕히 가세요.", phonetic: "네, 남은 업무는 제가 마무리할 테니 모두 안녕히 가세요.", kh: "បាទ ការងារដែលនៅសល់ចាំខ្ញុំជួយបង្ហើយឱ្យ ដូចនេះសូមអ្នកទាំងអស់គ្នាត្រឡប់ទៅផ្ទះដោយសុវត្ថិភាពចុះ។" },
+                    { speaker: "B", kr: "감사합니다, 팀장님! 주말 잘 보내시고 월요일에 뵙겠습니다.", phonetic: "감사합니다, 팀장님! 주말 잘 보내시고 월요일에 뵙겠습니다.", kh: "អរគុណច្រើនលោកប្រធានក្រុម! សូមរីករាយនឹងថ្ងៃឈប់សម្រាក ហើយជួបគ្នានៅថ្ងៃច័ន្ទបាទ។" },
+                    { speaker: "A", kr: "월요일 아침 주간 회의는 평소대로 오전 9시에 시작하겠습니다.", phonetic: "월요일 아침 주간 회의는 평소대로 오전 9시에 시작하겠습니다.", kh: "កិច្ចប្រជុំប្រចាំសប្តាហ៍នៅព្រឹកថ្ងៃច័ន្ទ ពួកយើងនឹងចាប់ផ្តើមនៅម៉ោង ៩ ព្រឹកដូចរាល់ដងបាទ។" },
+                    { speaker: "B", kr: "네, 회의 시간에 늦지 않도록 서둘러 출근하겠습니다.", phonetic: "네, 회의 시간에 늦지 않도록 서둘러 출근하겠습니다.", kh: "បាទ ខ្ញុំនឹងប្រញាប់មកធ្វើការឱ្យបានលឿន ដើម្បីកុំឱ្យយឺតម៉ោងប្រជុំ។" }
+                ],
+                vocab: [
+                    { word: "퇴근하다", meaning: "ចេញពីធ្វើការ/ត្រឡប់ទៅផ្ទះ" },
+                    { word: "고생하다", meaning: "ហត់នឿយ/លំបាកខ្លាំង" },
+                    { word: "주간 회의", meaning: "កិច្ចប្រជុំប្រចាំសប្តាហ៍" }
+                ],
+                grammar: {
+                    structure: "V + -느라(고) (ដោយសារតែរវល់... ទើបបានជា...)",
+                    explanation: "ប្រើដើម្បីបង្ហាញមូលហេតុ ឬផលវិបាកជាលទ្ធផលអវិជ្ជមាន ឬភាពនឿយហត់ដែលកើតឡើងដោយសារសកម្មភាពមួយផ្សេងទៀត។",
+                    example_kr: "숙제 하느라고 잠을 못 잤어요.",
+                    example_kh: "ដោយសារតែរវល់ធ្វើកិច្ចការផ្ទះ ទើបបានជាខ្ញុំអត់បានគេងសោះ។"
+                }
+            }
+        ];
+
+        let completedLessons = JSON.parse(localStorage.getItem('completed_korean_lessons') || '[]');
+        let currentFilter = 'all';
+        let activeAudioUtterance = null;
+        let aiChatHistory = []; 
+        let activeAudioElement = null; 
+        let activeTabMenu = 'dialogue'; // Keeps track of inside-lesson active sub-tab (dialogue, vocab, grammar, download)
+
+        // Helper function: Convert Base64 string to ArrayBuffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Helper function: Wrap raw PCM16 data into WAV container
+        function pcmToWav(pcm16, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+
+            const writeString = (view, offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcm16.length * 2, true);
+
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(44 + i * 2, pcm16[i], true);
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        // Handle Change Voice Engine
+        function handleVoiceEngineChange() {
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+            if (activeAudioElement) {
+                activeAudioElement.pause();
+                activeAudioElement = null;
+            }
+            clearHighlights();
+            const engine = document.getElementById('voiceEngine').value;
+            if (engine === 'gemini-ai') {
+                showToast("បានប្តូរទៅកាន់៖ សំឡេង AI ស៊ូមី (ស្ត្រីជនជាតិកូរ៉េ ២៥ឆ្នាំ)", "fa-circle-check", "text-green-500");
+            } else {
+                showToast("បានប្តូរទៅកាន់៖ សំឡេងប្រព័ន្ធឧបករណ៍របស់អ្នក", "fa-circle-check", "text-blue-500");
+            }
+        }
+
+        window.onload = function() {
+            renderLessonList();
+            updateCompletedCounter();
+        };
+
+        // Render Sidebar List
+        function renderLessonList(filteredList = lessons) {
+            const listContainer = document.getElementById('lessonList');
+            listContainer.innerHTML = '';
+
+            if (filteredList.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-12 text-slate-400 text-xs font-khmer">
+                        <i class="fa-solid fa-folder-open text-4xl mb-2 text-slate-300"></i>
+                        <p>រកមិនឃើញមេរៀនសន្ទនាទេ</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredList.forEach(lesson => {
+                const isCompleted = completedLessons.includes(lesson.id);
+                const badgeColor = lesson.category === 'basic' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' :
+                                   lesson.category === 'inter' ? 'bg-amber-50 text-amber-600 border border-emerald-100' : 
+                                   'bg-rose-50 text-rose-600 border border-rose-100';
+                const badgeText = lesson.category === 'basic' ? 'ដំបូង' :
+                                  lesson.category === 'inter' ? 'បង្គួរ' : 'មធ្យម';
+
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-xl cursor-pointer border hover:border-accent-gold/40 hover:bg-white hover:shadow-sm transition-all flex justify-between items-center gap-2 ${isCompleted ? 'bg-emerald-50/20 border-emerald-100' : 'bg-white border-slate-200'}`;
+                div.onclick = () => selectLesson(lesson.id);
+                div.innerHTML = `
+                    <div class="flex-grow min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[9px] px-2 py-0.5 rounded-md font-bold ${badgeColor}">${badgeText}</span>
+                            ${isCompleted ? '<i class="fa-solid fa-circle-check text-green-500 text-[10px]" title="រៀនរួច"></i>' : ''}
+                        </div>
+                        <h4 class="font-bold text-slate-700 text-xs sm:text-sm truncate font-khmer">មេរៀនទី ${lesson.id}៖ ${lesson.title}</h4>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 text-[10px]"></i>
+                `;
+                listContainer.appendChild(div);
+            });
+        }
+
+        // Switch views (Book vs AI Lab)
+        function switchMode(mode) {
+            const standardBtn = document.getElementById('mode-standard');
+            const aiBtn = document.getElementById('mode-ai');
+            const standardView = document.getElementById('standardView');
+            const aiView = document.getElementById('aiView');
+            const standardHeader = document.getElementById('standardHeaderControls');
+
+            if (mode === 'standard') {
+                standardBtn.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-primary-800 transition-all shadow-sm";
+                aiBtn.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all";
+                standardView.classList.remove('hidden');
+                aiView.classList.add('hidden');
+                standardHeader.classList.remove('hidden');
+            } else {
+                aiBtn.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-primary-800 transition-all shadow-sm";
+                standardBtn.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all";
+                standardView.classList.add('hidden');
+                aiView.classList.remove('hidden');
+                standardHeader.classList.add('hidden');
+                initAiChat();
+            }
+        }
+
+        // AI Feature Navigation tabs
+        function selectAiTab(tab) {
+            const tabs = ['chat', 'explainer', 'generator'];
+            tabs.forEach(t => {
+                const element = document.getElementById(`ai-tab-${t}`);
+                const module = document.getElementById(`aiModule${t.charAt(0).toUpperCase() + t.slice(1)}`);
+                if (t === tab) {
+                    element.className = "p-4 rounded-xl cursor-pointer border-2 border-primary-900 bg-blue-50/50 hover:bg-white transition-all shadow-sm";
+                    module.classList.remove('hidden');
+                } else {
+                    element.className = "p-4 rounded-xl cursor-pointer border-2 border-transparent bg-white hover:bg-slate-100/50 transition-all shadow-sm";
+                    module.classList.add('hidden');
+                }
+            });
+        }
+
+        function filterCategory(category) {
+            currentFilter = category;
+            ['all', 'basic', 'inter', 'advanced'].forEach(c => {
+                document.getElementById(`tab-${c}`).classList.remove('active-tab');
+            });
+            document.getElementById(`tab-${category}`).classList.add('active-tab');
+
+            if (category === 'all') {
+                renderLessonList(lessons);
+            } else {
+                const filtered = lessons.filter(l => l.category === category);
+                renderLessonList(filtered);
+            }
+        }
+
+        function searchLessons() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = lessons.filter(l => 
+                l.title.toLowerCase().includes(query) || 
+                l.dialogues.some(d => d.kr.toLowerCase().includes(query) || d.kh.toLowerCase().includes(query)) ||
+                l.vocab.some(v => v.word.toLowerCase().includes(query) || v.meaning.toLowerCase().includes(query))
+            );
+            renderLessonList(filtered);
+        }
+
+        // Select & Render Lesson Details and internal Tab Navigation
+        function selectLesson(id, selectedTab = 'dialogue') {
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+            activeTabMenu = selectedTab;
+
+            const lesson = lessons.find(l => l.id === id);
+            const isCompleted = completedLessons.includes(lesson.id);
+            const container = document.getElementById('lessonDetail');
+            const showPhonetics = document.getElementById('phoneticToggle').checked;
+
+            // Generate Tab contents based on currently selected tab
+            let tabContentHtml = '';
+            
+            if (activeTabMenu === 'dialogue') {
+                // Dialogue Rendering - Khmer Translations and Phonetics font sizes are enhanced (text-sm & text-base)
+                let dialogueLinesHtml = '';
+                lesson.dialogues.forEach((d, idx) => {
+                    dialogueLinesHtml += `
+                        <div id="row-${idx}" class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-300 hover:bg-slate-50/50 transition-all">
+                            <div class="w-9 h-9 rounded-full ${d.speaker === 'A' ? 'bg-primary-900 text-white' : 'bg-accent-gold text-white'} flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+                                ${d.speaker}
+                            </div>
+                            <div class="flex-grow space-y-2 min-w-0">
+                                <div class="flex items-start justify-between gap-4">
+                                    <p class="font-bold text-slate-800 font-korean tracking-wide select-all cursor-pointer hover:text-primary-900 transition-colors text-lg sm:text-xl leading-relaxed" onclick="speakPhrase('${d.kr.replace(/'/g, "\\'")}', ${idx})">
+                                        ${d.kr}
+                                    </p>
+                                    <button onclick="speakPhrase('${d.kr.replace(/'/g, "\\'")}', ${idx})" class="text-slate-400 hover:text-primary-900 hover:bg-white p-2 rounded-lg border border-transparent hover:border-slate-200 shadow-sm shrink-0 transition-all" title="ចុចស្ដាប់សំឡេង">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                </div>
+                                <p class="text-[13px] sm:text-[14px] text-indigo-700 font-semibold italic phonetic-transcription leading-relaxed ${showPhonetics ? '' : 'hidden'}">
+                                    អានថា៖ ${d.phonetic}
+                                </p>
+                                <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed font-khmer">
+                                    ${d.kh}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                tabContentHtml = `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm sm:text-base font-khmer">
+                                <i class="fa-solid fa-comments text-primary-900"></i> ខ្លឹមសារសន្ទនាកូរ៉េ-ខ្មែរ (៨ ឃ្លា)
+                            </h3>
+                            <button onclick="playAllPhrases(${lesson.id})" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold border border-slate-300 px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-all font-khmer">
+                                <i class="fa-solid fa-play text-primary-900"></i> ស្ដាប់ទាំងអស់
+                            </button>
+                        </div>
+                        <div class="space-y-3.5">
+                            ${dialogueLinesHtml}
+                        </div>
+                    </div>
+                `;
+                
+            } else if (activeTabMenu === 'vocab') {
+                // Vocabulary Rendering - Khmer meanings are enlarged (text-sm & text-base)
+                let vocabCardsHtml = '';
+                lesson.vocab.forEach(v => {
+                    vocabCardsHtml += `
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between hover:border-slate-300 transition-all">
+                            <div class="flex items-center gap-2.5">
+                                <button onclick="speakPhrase('${v.word.replace(/'/g, "\\'")}', null)" class="text-slate-400 hover:text-primary-900 transition-colors" title="ស្តាប់សំឡេង">
+                                    <i class="fa-solid fa-volume-low text-xs"></i>
+                                </button>
+                                <span class="font-bold text-primary-900 font-korean text-base sm:text-lg select-all">${v.word}</span>
+                            </div>
+                            <span class="text-slate-300 mx-2"><i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                            <span class="font-bold text-slate-700 text-sm sm:text-base text-right font-khmer leading-relaxed">${v.meaning}</span>
+                        </div>
+                    `;
+                });
+                
+                tabContentHtml = `
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm sm:text-base font-khmer">
+                            <i class="fa-solid fa-graduation-cap text-accent-gold"></i> វាក្យសព្ទគន្លឹះក្នុងមេរៀន
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${vocabCardsHtml}
+                        </div>
+                    </div>
+                `;
+                
+            } else if (activeTabMenu === 'grammar') {
+                // Grammar Rendering - Khmer explanation and translation sizes are enlarged (text-sm & text-base)
+                tabContentHtml = `
+                    <div class="space-y-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-inner">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
+                            <span class="bg-accent-gold text-white px-2.5 py-1 rounded-lg text-xs font-bold font-poppins">Grammar Focus</span>
+                            <span class="font-bold text-slate-800 font-korean text-base sm:text-lg">${lesson.grammar.structure}</span>
+                        </div>
+                        <div class="space-y-3 font-khmer leading-relaxed">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide">ការពន្យល់វេយ្យាករណ៍៖</h4>
+                                <p class="text-slate-700 text-sm sm:text-base font-semibold leading-relaxed mt-1.5">${lesson.grammar.explanation}</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5 mt-2">
+                                <h4 class="text-xs font-bold text-accent-gold uppercase tracking-wide flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check"></i> ប្រយោគឧទាហរណ៍៖
+                                </h4>
+                                <p class="font-bold font-korean text-slate-800 text-base sm:text-lg cursor-pointer hover:text-accent-gold transition-colors select-all leading-relaxed" onclick="speakPhrase('${lesson.grammar.example_kr.replace(/'/g, "\\'")}', null)">
+                                    ${lesson.grammar.example_kr}
+                                </p>
+                                <p class="text-slate-600 font-semibold text-sm sm:text-base leading-relaxed mt-1">${lesson.grammar.example_kh}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+            } else if (activeTabMenu === 'download') {
+                // Print / PDF / Mobile Install Guides
+                tabContentHtml = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-khmer">
+                        <!-- PDF Download Action -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-file-pdf text-red-500 text-base"></i> ទាញយកមេរៀននេះជា PDF
+                                </h4>
+                                <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                                    លោកអ្នកអាចបោះពុម្ព ឬរក្សាទុកមេរៀនទី ${lesson.id}៖ «${lesson.title}» នេះជាឯកសារ PDF គុណភាពខ្ពស់ ដើម្បីរៀនដោយមិនបាច់ប្រើ Internet។
+                                </p>
+                            </div>
+                            <button onclick="printCurrentLesson(${lesson.id})" class="mt-4 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-download"></i> ទាញយក PDF ឥឡូវនេះ
+                            </button>
+                        </div>
+
+                        <!-- PWA Installer iOS/Android Guide -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-mobile-screen-button text-primary-900 text-base"></i> ដំឡើងលើ iOS & Android
+                                </h4>
+                                <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                                    កម្មវិធីនេះគាំទ្របច្ចេកវិទ្យា Web App។ លោកអ្នកអាចដំឡើងលើទូរស័ព្ទដៃដោយងាយ៖
+                                </p>
+                                <ul class="text-[11px] sm:text-xs text-slate-600 space-y-1 list-disc list-inside mt-2 leading-relaxed">
+                                    <li><strong>iOS (Safari)៖</strong> ចុច Share <i class="fa-solid fa-arrow-up-from-bracket"></i> រួចរើសយក "Add to Home Screen" <i class="fa-regular fa-square-plus"></i></li>
+                                    <li><strong>Android (Chrome)៖</strong> ចុចក្បាលចំនុច៣ រួចរើសយក "Install App" / "Add to Home screen"</li>
+                                </ul>
+                            </div>
+                            <div class="mt-3 text-[11px] bg-slate-200/50 p-2 rounded-lg text-slate-600 text-center font-bold">
+                                <i class="fa-solid fa-circle-info"></i> បន្ទាប់ពីបន្ថែម វានឹងដំណើរការដូចកម្មវិធីធម្មតា!
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Standard Lesson Master Card Template
+            container.innerHTML = `
+                <div class="space-y-5 print-card" style="font-size: ${currentFontSize}px;">
+                    <!-- Lesson Top Title Header -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 print-card">
+                        <div>
+                            <span class="text-[10px] font-bold text-primary-900 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full uppercase tracking-widest no-print">មេរៀនទី ${lesson.id}</span>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-800 mt-2 font-khmer">${lesson.title}</h2>
+                        </div>
+                        <button onclick="toggleCompleted(${lesson.id})" class="no-print flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl font-bold text-xs transition-all shadow-sm shrink-0 ${isCompleted ? 'bg-green-100 text-green-700 border border-green-200 hover:bg-green-200' : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200'}">
+                            <i class="fa-solid ${isCompleted ? 'fa-circle-check' : 'fa-circle'} text-sm"></i>
+                            <span class="font-khmer">${isCompleted ? 'រៀនរួចហើយ' : 'ចំណាំថារៀនរួច'}</span>
+                        </button>
+                    </div>
+
+                    <!-- Tabs Menu selection -->
+                    <div class="flex border-b border-slate-200 text-xs sm:text-sm font-bold text-slate-400 bg-white no-print">
+                        <button onclick="selectLesson(${lesson.id}, 'dialogue')" class="flex-1 py-3 text-center border-b-2 hover:text-accent-gold transition-all ${activeTabMenu === 'dialogue' ? 'border-accent-gold text-accent-gold font-extrabold' : 'border-transparent'}">
+                            💬 ការសន្ទនា
+                        </button>
+                        <button onclick="selectLesson(${lesson.id}, 'vocab')" class="flex-1 py-3 text-center border-b-2 hover:text-accent-gold transition-all ${activeTabMenu === 'vocab' ? 'border-accent-gold text-accent-gold font-extrabold' : 'border-transparent'}">
+                            📚 ពាក្យគន្លឹះ
+                        </button>
+                        <button onclick="selectLesson(${lesson.id}, 'grammar')" class="flex-1 py-3 text-center border-b-2 hover:text-accent-gold transition-all ${activeTabMenu === 'grammar' ? 'border-accent-gold text-accent-gold font-extrabold' : 'border-transparent'}">
+                            ✍️ វេយ្យាករណ៍
+                        </button>
+                        <button onclick="selectLesson(${lesson.id}, 'download')" class="flex-1 py-3 text-center border-b-2 hover:text-accent-gold transition-all ${activeTabMenu === 'download' ? 'border-accent-gold text-accent-gold font-extrabold' : 'border-transparent'}">
+                            📥 ទាញយក & App
+                        </button>
+                    </div>
+
+                    <!-- Dynamically Rendered Tab Workspace -->
+                    <div class="min-h-[300px]">
+                        ${tabContentHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Format & Print selection as PDF
+        function printCurrentLesson(lessonId) {
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            // Open window specifically designed for PDF printing format
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>មេរៀនទី ${lesson.id}៖ ${lesson.title}</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+                    <style>
+                        body {
+                            font-family: 'Kantumruy Pro', 'Noto Sans KR', sans-serif;
+                            padding: 40px;
+                            color: #1e293b;
+                            line-height: 1.7;
+                        }
+                        h1 { color: #1e3a8a; border-bottom: 2px solid #d97706; padding-bottom: 10px; font-size: 24px; }
+                        h2 { color: #0f172a; font-size: 18px; margin-top: 30px; border-left: 4px solid #d97706; padding-left: 10px; }
+                        .dialogue-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0; }
+                        .speaker { font-weight: bold; color: #1e3a8a; margin-right: 10px; }
+                        .kr { font-size: 18px; font-weight: bold; margin-bottom: 3px; }
+                        .ph { font-style: italic; color: #4f46e5; font-size: 14px; margin-bottom: 3px; }
+                        .kh { color: #334155; font-size: 15px; font-weight: 500; }
+                        .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+                        .vocab-card { border: 1px solid #cbd5e1; padding: 15px; border-radius: 8px; }
+                        .grammar-box { background-color: #f8fafc; border-left: 5px solid #d97706; padding: 20px; border-radius: 0 8px 8px 0; margin-top: 15px; }
+                        @media print {
+                            body { padding: 20px; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>មេរៀនទី ${lesson.id}៖ ${lesson.title} (សន្ទនាភាសាកូរ៉េប្រចាំថ្ងៃ)</h1>
+                    
+                    <h2>💬 ការសន្ទនាគំរូ (Dialogues)</h2>
+                    <div>
+                        ${lesson.dialogues.map(d => `
+                            <div class="dialogue-item">
+                                <div class="kr"><span class="speaker">${d.speaker}:</span> ${d.kr}</div>
+                                <div class="ph">អានថា៖ ${d.phonetic}</div>
+                                <div class="kh">${d.kh}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <h2>📚 ពាក្យគន្លឹះ (Vocabulary)</h2>
+                    <div class="vocab-grid">
+                        ${lesson.vocab.map(v => `
+                            <div class="vocab-card">
+                                <strong>${v.word}</strong>: ${v.meaning}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <h2>✍️ វេយ្យាករណ៍លម្អិត (Grammar Breakdown)</h2>
+                    <div class="grammar-box">
+                        <strong>ទម្រង់៖ ${lesson.grammar.structure}</strong>
+                        <p style="margin-top: 10px; font-size: 15px; font-weight: 500;">${lesson.grammar.explanation}</p>
+                        <div style="background-color: white; border: 1px solid #cbd5e1; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                            <strong>ឧទាហរណ៍៖</strong> ${lesson.grammar.example_kr}<br>
+                            <span style="color: #334155; font-size: 14px; font-weight: 500;">${lesson.grammar.example_kh}</span>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.focus();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        // Beautiful MS Word (.doc) Exporter for All Lessons in the Textbook
+        function downloadAllLessonsAsWord() {
+            let htmlContent = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head>
+                <meta charset="utf-8">
+                <title>សៀវភៅសិក្សាភាសាកូរ៉េប្រចាំថ្ងៃ ២០ មេរៀន</title>
+                <style>
+                    body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.7; color: #1e293b; }
+                    .book-title { color: #1e3a8a; border-bottom: 3px double #d97706; padding-bottom: 15px; font-size: 26pt; text-align: center; font-weight: bold; margin-bottom: 10px; }
+                    .book-subtitle { text-align: center; font-size: 12pt; color: #475569; margin-bottom: 40pt; }
+                    h2 { color: #1e3a8a; font-size: 16pt; margin-top: 35pt; border-left: 6px solid #d97706; padding-left: 10pt; }
+                    h3 { color: #d97706; font-size: 12pt; margin-top: 20pt; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+                    .dialogue-table { width: 100%; border-collapse: collapse; margin-top: 12pt; margin-bottom: 15pt; }
+                    .dialogue-table th, .dialogue-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+                    .dialogue-table th { background-color: #f1f5f9; color: #1e3a8a; font-size: 11pt; }
+                    .speaker { font-weight: bold; color: #1e3a8a; }
+                    .kr { font-size: 12pt; font-weight: bold; color: #0f172a; margin-bottom: 2px; }
+                    .ph { font-style: italic; color: #4f46e5; font-size: 11pt; margin-bottom: 2px; }
+                    .kh { color: #1e293b; font-size: 12pt; font-weight: 500; }
+                    .vocab-table { width: 100%; border-collapse: collapse; margin-top: 10pt; margin-bottom: 15pt; }
+                    .vocab-table th, .vocab-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+                    .vocab-table th { background-color: #f1f5f9; color: #d97706; font-size: 11pt; }
+                    .grammar-box { background-color: #f8fafc; border-left: 5px solid #d97706; padding: 15px; margin-top: 10pt; border: 1px solid #e2e8f0; }
+                    .grammar-title { font-size: 12pt; color: #1e3a8a; font-weight: bold; }
+                    .example-box { background-color: #ffffff; border: 1px solid #cbd5e1; padding: 12px; margin-top: 10px; border-radius: 4px; }
+                    .page-break { page-break-before: always; }
+                </style>
+            </head>
+            <body>
+                <div class="book-title">សៀវភៅសិក្សាភាសាកូរ៉េប្រចាំថ្ងៃ ២០ មេរៀន</div>
+                <div class="book-subtitle">
+                    មេរៀនសន្ទនាវែងឆ្លើយឆ្លងប្រចាំថ្ងៃ • ពាក្យគន្លឹះសំខាន់ៗ • ការពន្យាលវេយ្យាករណ៍លម្អិត<br>
+                    <span style="font-size: 10pt; color: #64748b;">សាស្ត្រាចារ្យភាសាកូរ៉េផ្ទាល់ខ្លួនរបស់អ្នក</span>
+                </div>
+            `;
+
+            lessons.forEach((lesson, index) => {
+                if (index > 0) htmlContent += `<div class="page-break"></div>`;
+                htmlContent += `
+                    <h2>មេរៀនទី ${lesson.id}៖ ${lesson.title}</h2>
+                    
+                    <h3>💬 ការសន្ទនាគំរូ (Dialogues)</h3>
+                    <table class="dialogue-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%">តួអង្គ</th>
+                                <th style="width: 85%">ខ្លឹមសារសន្ទនា</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${lesson.dialogues.map(d => `
+                                <tr>
+                                    <td class="speaker" style="text-align: center;">${d.speaker}</td>
+                                    <td>
+                                        <div class="kr">${d.kr}</div>
+                                        <div class="ph">អានថា៖ ${d.phonetic}</div>
+                                        <div class="kh">${d.kh}</div>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+
+                    <h3>📚 ពាក្យគន្លឹះ (Vocabulary)</h3>
+                    <table class="vocab-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%">ពាក្យកូរ៉េ</th>
+                                <th style="width: 60%">អត្ថន័យខ្មែរ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${lesson.vocab.map(v => `
+                                <tr>
+                                    <td style="font-weight: bold; color: #1e3a8a; font-size: 11pt;">${v.word}</td>
+                                    <td style="font-size: 11pt;">${v.meaning}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+
+                    <h3>✍️ វេយ្យាករណ៍លម្អិត (Grammar)</h3>
+                    <div class="grammar-box">
+                        <div class="grammar-title">ទម្រង់៖ ${lesson.grammar.structure}</div>
+                        <p style="margin-top: 6px; font-size: 11pt; color: #1e293b; font-weight: 500;">${lesson.grammar.explanation}</p>
+                        <div class="example-box">
+                            <strong>ឧទាហរណ៍៖</strong> ${lesson.grammar.example_kr}<br>
+                            <span style="color: #334155; font-size: 11pt; font-weight: 500;">${lesson.grammar.example_kh}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            htmlContent += `</body></html>`;
+
+            // Setup blob with word application type and trigger download
+            const blob = new Blob(['\ufeff' + htmlContent], {
+                type: 'application/msword'
+            });
+            
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'សៀវភៅសិក្សាភាសាកូរ៉េប្រចាំថ្ងៃ_២០_មេរៀន.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast("បានទាញយកសៀវភៅសិក្សាទាំងអស់ជា Word (.doc) រួចរាល់!", "fa-circle-check", "text-green-500");
+        }
+
+        // Font scaling controllers - Enhanced to allow larger sizes (max up to 26px) for ease of reading
+        function changeFontSize(direction) {
+            currentFontSize = Math.max(14, Math.min(26, currentFontSize + direction * 1.5));
+            const detailContainer = document.querySelector("#lessonDetail > div");
+            if (detailContainer) {
+                detailContainer.style.fontSize = `${currentFontSize}px`;
+            }
+        }
+
+        function togglePhonetics() {
+            const checked = document.getElementById('phoneticToggle').checked;
+            const phonetics = document.querySelectorAll('.phonetic-transcription');
+            phonetics.forEach(p => {
+                if (checked) {
+                    p.classList.remove('hidden');
+                } else {
+                    p.classList.add('hidden');
+                }
+            });
+        }
+
+        // Premium Voice TTS & Native Fallback Audio integration
+        async function speakPhrase(text, rowIndex) {
+            const engine = document.getElementById('voiceEngine').value;
+
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+            if (activeAudioElement) {
+                activeAudioElement.pause();
+                activeAudioElement = null;
+            }
+
+            clearHighlights();
+
+            if (rowIndex !== null) {
+                const element = document.getElementById(`row-${rowIndex}`);
+                if (element) {
+                    element.classList.add('speaking-highlight');
+                }
+            }
+
+            if (engine === 'gemini-ai') {
+                let rowButton = null;
+                if (rowIndex !== null) {
+                    rowButton = document.querySelector(`#row-${rowIndex} button`);
+                    if (rowButton) {
+                        rowButton.innerHTML = `<i class="fa-solid fa-spinner animate-spin text-primary-900"></i>`;
+                    }
+                }
+
+                try {
+                    const speed = parseFloat(document.getElementById('ttsSpeed').value);
+                    const speedGuidance = speed === 0.5 ? "extremely slowly and deliberately" : speed === 0.75 ? "slowly and clearly" : "at a natural normal pace";
+                    const promptText = `Say in a natural standard Seoul accent, with a friendly 25-year-old female voice, ${speedGuidance}: ${text}`;
+
+                    const payload = {
+                        contents: [{
+                            parts: [{ text: promptText }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Leda" } // Seoul Female standard
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    };
+
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${API_KEY}`;
+                    
+                    const response = await fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+
+                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                        const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                        const pcmData = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+
+                        activeAudioElement = new Audio(audioUrl);
+                        
+                        activeAudioElement.onended = function() {
+                            if (rowIndex !== null) {
+                                const element = document.getElementById(`row-${rowIndex}`);
+                                if (element) {
+                                    element.classList.remove('speaking-highlight');
+                                }
+                            }
+                            if (rowButton) {
+                                rowButton.innerHTML = `<i class="fa-solid fa-volume-high text-xs"></i>`;
+                            }
+                        };
+
+                        activeAudioElement.onerror = function() {
+                            if (rowIndex !== null) {
+                                const element = document.getElementById(`row-${rowIndex}`);
+                                if (element) {
+                                    element.classList.remove('speaking-highlight');
+                                }
+                            }
+                            if (rowButton) {
+                                rowButton.innerHTML = `<i class="fa-solid fa-volume-high text-xs"></i>`;
+                            }
+                        };
+
+                        await activeAudioElement.play();
+                    } else {
+                        throw new Error();
+                    }
+
+                } catch (error) {
+                    console.error("Gemini TTS falling back to system speech API...", error);
+                    if (rowButton) {
+                        rowButton.innerHTML = `<i class="fa-solid fa-volume-high text-xs"></i>`;
+                    }
+                    speakSystemSpeech(text, rowIndex);
+                }
+            } else {
+                speakSystemSpeech(text, rowIndex);
+            }
+        }
+
+        function speakSystemSpeech(text, rowIndex) {
+            if (!('speechSynthesis' in window)) {
+                showToast("កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រការបញ្ចេញសំឡេងទេ។", "fa-triangle-exclamation");
+                return;
+            }
+
+            const speed = parseFloat(document.getElementById('ttsSpeed').value);
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ko-KR';
+            utterance.rate = speed;
+
+            const voices = window.speechSynthesis.getVoices();
+            const koVoice = voices.find(v => v.lang.includes('ko-KR') || v.lang.includes('ko_KR'));
+            if (koVoice) {
+                utterance.voice = koVoice;
+            }
+
+            if (rowIndex !== null) {
+                const element = document.getElementById(`row-${rowIndex}`);
+                if (element) {
+                    element.classList.add('speaking-highlight');
+                }
+            }
+
+            utterance.onend = function() {
+                if (rowIndex !== null) {
+                    const element = document.getElementById(`row-${rowIndex}`);
+                    if (element) {
+                        element.classList.remove('speaking-highlight');
+                    }
+                }
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Play dialogue sequences sequentially
+        function playAllPhrases(lessonId) {
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+            if (activeAudioElement) {
+                activeAudioElement.pause();
+                activeAudioElement = null;
+            }
+            clearHighlights();
+
+            let currentPhraseIdx = 0;
+
+            async function playNext() {
+                if (currentPhraseIdx >= lesson.dialogues.length) {
+                    clearHighlights();
+                    return;
+                }
+
+                const d = lesson.dialogues[currentPhraseIdx];
+                const engine = document.getElementById('voiceEngine').value;
+
+                clearHighlights();
+                const row = document.getElementById(`row-${currentPhraseIdx}`);
+                if (row) {
+                    row.classList.add('speaking-highlight');
+                    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                if (engine === 'gemini-ai') {
+                    const rowButton = document.querySelector(`#row-${currentPhraseIdx} button`);
+                    if (rowButton) {
+                        rowButton.innerHTML = `<i class="fa-solid fa-spinner animate-spin text-primary-900"></i>`;
+                    }
+
+                    try {
+                        const speed = parseFloat(document.getElementById('ttsSpeed').value);
+                        const speedGuidance = speed === 0.5 ? "extremely slowly and deliberately" : speed === 0.75 ? "slowly and clearly" : "at a natural normal pace";
+                        const promptText = `Say in a natural standard Seoul accent, with a friendly 25-year-old female voice, ${speedGuidance}: ${d.kr}`;
+
+                        const payload = {
+                            contents: [{
+                                parts: [{ text: promptText }]
+                            }],
+                            generationConfig: {
+                                responseModalities: ["AUDIO"],
+                                speechConfig: {
+                                    voiceConfig: {
+                                        prebuiltVoiceConfig: { voiceName: "Leda" }
+                                    }
+                                }
+                            },
+                            model: "gemini-2.5-flash-preview-tts"
+                        };
+
+                        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${API_KEY}`;
+                        const response = await fetchWithRetry(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        const result = await response.json();
+                        const part = result?.candidates?.[0]?.content?.parts?.[0];
+                        const audioData = part?.inlineData?.data;
+                        const mimeType = part?.inlineData?.mimeType;
+
+                        if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                            const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                            const pcmData = base64ToArrayBuffer(audioData);
+                            const pcm16 = new Int16Array(pcmData);
+                            const wavBlob = pcmToWav(pcm16, sampleRate);
+                            const audioUrl = URL.createObjectURL(wavBlob);
+
+                            activeAudioElement = new Audio(audioUrl);
+                            activeAudioElement.onended = function() {
+                                if (rowButton) {
+                                    rowButton.innerHTML = `<i class="fa-solid fa-volume-high text-xs"></i>`;
+                                }
+                                currentPhraseIdx++;
+                                setTimeout(playNext, 600);
+                            };
+                            activeAudioElement.onerror = function() {
+                                if (rowButton) {
+                                    rowButton.innerHTML = `<i class="fa-solid fa-volume-high text-xs"></i>`;
+                                };
+                                currentPhraseIdx++;
+                                setTimeout(playNext, 600);
+                            };
+                            await activeAudioElement.play();
+                        } else {
+                            throw new Error();
+                        }
+                    } catch (e) {
+                        if (rowButton) {
+                            rowButton.innerHTML = `<i class="fa-solid fa-volume-high text-xs"></i>`;
+                        }
+                        speakSystemSpeech(d.kr, currentPhraseIdx);
+                        const speed = parseFloat(document.getElementById('ttsSpeed').value);
+                        const durationEstimation = (d.kr.length * 210) / speed; 
+                        setTimeout(() => {
+                            currentPhraseIdx++;
+                            playNext();
+                        }, durationEstimation + 700);
+                    }
+                } else {
+                    const speed = parseFloat(document.getElementById('ttsSpeed').value);
+                    const utterance = new SpeechSynthesisUtterance(d.kr);
+                    utterance.lang = 'ko-KR';
+                    utterance.rate = speed;
+                    const voices = window.speechSynthesis.getVoices();
+                    const koVoice = voices.find(v => v.lang.includes('ko-KR') || v.lang.includes('ko_KR'));
+                    if (koVoice) utterance.voice = koVoice;
+
+                    utterance.onend = function() {
+                        currentPhraseIdx++;
+                        setTimeout(playNext, 600);
+                    };
+                    utterance.onerror = function() {
+                        currentPhraseIdx++;
+                        setTimeout(playNext, 600);
+                    };
+                    window.speechSynthesis.speak(utterance);
+                }
+            }
+
+            playNext();
+        }
+
+        function clearHighlights() {
+            for (let i = 0; i < 20; i++) {
+                const row = document.getElementById(`row-${i}`);
+                if (row) {
+                    row.classList.remove('speaking-highlight');
+                }
+            }
+        }
+
+        function toggleCompleted(id) {
+            const index = completedLessons.indexOf(id);
+            if (index > -1) {
+                completedLessons.splice(index, 1);
+                showToast("បានដកចេញពីការរៀនរួច", "fa-circle");
+            } else {
+                completedLessons.push(id);
+                showToast("អបអរសាទរ! បានកត់ត្រាការរៀនរួច", "fa-circle-check", "text-green-500");
+            }
+            localStorage.setItem('completed_korean_lessons', JSON.stringify(completedLessons));
+            updateCompletedCounter();
+            renderLessonList();
+            selectLesson(id, activeTabMenu);
+        }
+
+        function updateCompletedCounter() {
+            document.getElementById('completedCounter').innerText = `រៀនរួច៖ ${completedLessons.length}/${lessons.length}`;
+        }
+
+        function showToast(message, icon, iconColor = "text-accent-gold") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.innerText = message;
+            toastIcon.className = `fa-solid ${icon} ${iconColor} text-base`;
+            
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            }, 3000);
+        }
+
+        // ----------------- GEMINI INTEGRATION SYSTEM -----------------
+        const API_MODEL = "gemini-2.5-flash-preview-09-2025";
+        const API_KEY = ""; 
+
+        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    if (response.status === 429 && retries > 0) {
+                        await new Promise(res => setTimeout(res, delay));
+                        return fetchWithRetry(url, options, retries - 1, delay * 2);
+                    }
+                    throw new Error();
+                }
+                return response;
+            } catch (error) {
+                if (retries > 0) {
+                    await new Promise(res => setTimeout(res, delay));
+                    return fetchWithRetry(url, options, retries - 1, delay * 2);
+                }
+                throw error;
+            }
+        }
+
+        function initAiChat() {
+            if (aiChatHistory.length === 0) {
+                aiChatHistory.push({
+                    role: "model",
+                    parts: [{ text: JSON.stringify({
+                        koreanResponse: "안녕하세요! 저는 한국어 선생님 수미예요. 요즘 한국어 공부는 재미있나요? 말해보고 싶은 게 있으면 편하게 적어주세요!",
+                        khmerPhonetic: "អានថា៖ អាន-ន្យ៉ង់-ហា-សេ-យ៉ូ! ចូនឹន ហានគូកក សន់សែងនីម ស៊ូមីយេយ៉ូ។ យ៉ូជុម ហានគូកក គង់ពូនឺន ឆែមីអ៊ីតណាយ៉ូ? ម៉ាល់ហេភូកូ ស៊ីភឹន គេ អ៊ីតស៊ឺម្យន់ ផ្យន់ហាគេ ឆកអរជូសេយ៉ូ!",
+                        khmerTranslation: "សួស្តី! ខ្ញុំជាគ្រូបង្រៀនភាសាកូរ៉េ ស៊ូមី។ តើការសិក្សាភាសាកូរ៉េសព្វថ្ងៃនេះសប្បាយរីករាយទេ? ប្រសិនបើអ្នកចង់និយាយអ្វីមួយ សូមសរសេរចុះតាមសម្រួល!",
+                        feedback: ""
+                    })}]
+                });
+            }
+        }
+
+        function resetChat() {
+            aiChatHistory = [];
+            const chatMessages = document.getElementById('aiChatMessages');
+            chatMessages.innerHTML = `
+                <div class="flex items-start gap-3 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-full bg-indigo-100 text-primary-900 border border-indigo-200 flex items-center justify-center text-xs shrink-0 font-bold font-korean">수미</div>
+                    <div class="space-y-1">
+                        <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-100">
+                            <p class="font-korean font-bold text-slate-800">안녕하세요! 저는 한국어 선생님 수미예요. 요즘 한국어 공부는 재미있나요? 말해보고 싶은 게 있으면 편하게 적어주세요!</p>
+                            <p class="text-[13px] text-indigo-600 italic mt-1 font-medium leading-relaxed">អានថា៖ អាន-ន្យ៉ង់-ហា-សេ-យ៉ូ! ចូនឹន ហានគូកក សន់សែងនីម ស៊ូមីយេយ៉ូ។ យ៉ូជុម ហានគូកក គង់ពូនឺន ឆែមីអ៊ីតណាយ៉ូ? ម៉ាល់ហេភូកូ ស៊ីភឹន គេ អ៊ីតស៊ឺម្យន់ ផ្យន់ហាគេ ឆកអរជូសេយ៉ូ!</p>
+                            <p class="text-[14px] text-slate-500 mt-1">សួស្តី! ខ្ញុំជាគ្រូបង្រៀនភាសាកូរ៉េ ស៊ូមី។ តើការសិក្សាភាសាកូរ៉េសព្វថ្ងៃនេះសប្បាយរីករាយទេ? ប្រសិនបើអ្នកចង់និយាយអ្វីមួយ សូមសរសេរចុះតាមសម្រួល!</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            initAiChat();
+            showToast("បានសម្អាតប្រវត្តិជជែករួចរាល់", "fa-circle-check", "text-green-500");
+        }
+
+        // Send chat to friendly Sumi AI Tutor
+        async function sendAiChatMessage(event) {
+            event.preventDefault();
+            const inputField = document.getElementById('aiChatInput');
+            const messageText = inputField.value.trim();
+            if (!messageText) return;
+
+            const chatContainer = document.getElementById('aiChatMessages');
+            const userBubble = document.createElement('div');
+            userBubble.className = "flex items-start gap-3 max-w-[85%] ml-auto justify-end";
+            userBubble.innerHTML = `
+                <div class="bg-primary-900 text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-sm font-medium font-khmer">
+                    ${messageText}
+                </div>
+                <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs shrink-0 font-bold font-khmer">អ្នក</div>
+            `;
+            chatContainer.appendChild(userBubble);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            inputField.value = "";
+
+            // Show thinking bubble
+            const thinkingBubble = document.createElement('div');
+            thinkingBubble.id = "aiThinkingBubble";
+            thinkingBubble.className = "flex items-start gap-3 max-w-[85%]";
+            thinkingBubble.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-indigo-100 text-primary-900 border border-indigo-200 flex items-center justify-center text-xs shrink-0 font-bold">수미</div>
+                <div class="bg-white px-4 py-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500 font-khmer">ស៊ូមី កំពុងគិត...</span>
+                    <div class="flex gap-1">
+                        <span class="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce"></span>
+                        <span class="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                        <span class="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                    </div>
+                </div>
+            `;
+            chatContainer.appendChild(thinkingBubble);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${API_MODEL}:generateContent?key=${API_KEY}`;
+            const systemPrompt = "You are Sumi (수미), an incredibly friendly virtual Korean language tutor for Cambodian students. Keep responses to 1-3 sentences. Speak in natural polite Korean (~요 style). Formulate your response in JSON matching the exact schema provided. Review what the user just wrote in their previous prompt: if they tried speaking Korean but made any spelling, particle, or grammar mistakes, gently point them out in Khmer inside the 'feedback' parameter, offering the correct expression and a brief Khmer explanation. If they spoke Khmer or perfect Korean, leave the 'feedback' parameter empty.";
+
+            aiChatHistory.push({
+                role: "user",
+                parts: [{ text: messageText }]
+            });
+
+            const payload = {
+                contents: aiChatHistory,
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            koreanResponse: { type: "STRING" },
+                            khmerPhonetic: { type: "STRING" },
+                            khmerTranslation: { type: "STRING" },
+                            feedback: { type: "STRING" }
+                        },
+                        required: ["koreanResponse", "khmerPhonetic", "khmerTranslation", "feedback"]
+                    }
+                },
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const aiResponseText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                const thinkingIndicator = document.getElementById('aiThinkingBubble');
+                if (thinkingIndicator) thinkingIndicator.remove();
+
+                if (aiResponseText) {
+                    const parsed = JSON.parse(aiResponseText);
+                    const responseBubble = document.createElement('div');
+                    responseBubble.className = "flex items-start gap-3 max-w-[85%]";
+                    
+                    let feedbackHtml = "";
+                    if (parsed.feedback) {
+                        feedbackHtml = `
+                            <div class="mt-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-700">
+                                <p class="font-bold text-amber-700 font-khmer"><i class="fa-solid fa-circle-info mr-1"></i> កែតម្រូវវេយ្យាករណ៍ AI៖</p>
+                                <p class="mt-1 font-medium leading-relaxed font-khmer">${parsed.feedback}</p>
+                            </div>
+                        `;
+                    }
+
+                    responseBubble.innerHTML = `
+                        <div class="w-8 h-8 rounded-full bg-indigo-100 text-primary-900 border border-indigo-200 flex items-center justify-center text-xs shrink-0 font-bold">수미</div>
+                        <div class="space-y-1">
+                            <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-100">
+                                <div class="flex items-center justify-between gap-4">
+                                    <p class="font-korean font-bold text-slate-800 text-sm sm:text-base select-all">${parsed.koreanResponse}</p>
+                                    <button onclick="speakKoreanDirectly('${parsed.koreanResponse.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-primary-900 transition-colors">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                </div>
+                                <p class="text-[11px] sm:text-[12px] text-indigo-600 italic mt-1 font-semibold leading-relaxed">អានថា៖ ${parsed.khmerPhonetic}</p>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1 font-medium font-khmer leading-relaxed">${parsed.khmerTranslation}</p>
+                                ${feedbackHtml}
+                            </div>
+                        </div>
+                    `;
+                    chatContainer.appendChild(responseBubble);
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+
+                    aiChatHistory.push({
+                        role: "model",
+                        parts: [{ text: aiResponseText }]
+                    });
+
+                    speakKoreanDirectly(parsed.koreanResponse);
+
+                } else {
+                    throw new Error();
+                }
+
+            } catch (err) {
+                const thinkingIndicator = document.getElementById('aiThinkingBubble');
+                if (thinkingIndicator) thinkingIndicator.remove();
+                showToast("មិនអាចភ្ជាប់ទៅកាន់ AI បានឡើយ។ សូមព្យាយាមម្តងទៀត!", "fa-circle-xmark", "text-red-500");
+                aiChatHistory.pop();
+            }
+        }
+
+        // Direct audio player for custom phrases (without highlights)
+        async function speakKoreanDirectly(text) {
+            const engine = document.getElementById('voiceEngine')?.value || 'gemini-ai';
+            
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+            if (activeAudioElement) {
+                activeAudioElement.pause();
+                activeAudioElement = null;
+            }
+
+            if (engine === 'gemini-ai') {
+                try {
+                    const speed = parseFloat(document.getElementById('ttsSpeed')?.value || '0.85');
+                    const speedGuidance = speed === 0.5 ? "extremely slowly and deliberately" : speed === 0.75 ? "slowly and clearly" : "at a natural normal pace";
+                    const promptText = `Say in a natural standard Seoul accent, with a friendly 25-year-old female voice, ${speedGuidance}: ${text}`;
+
+                    const payload = {
+                        contents: [{
+                            parts: [{ text: promptText }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Leda" }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    };
+
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${API_KEY}`;
+                    const response = await fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+
+                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                        const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                        const pcmData = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+
+                        activeAudioElement = new Audio(audioUrl);
+                        await activeAudioElement.play();
+                    } else {
+                        throw new Error();
+                    }
+                } catch (e) {
+                    speakSystemSpeechDirectly(text);
+                }
+            } else {
+                speakSystemSpeechDirectly(text);
+            }
+        }
+
+        function speakSystemSpeechDirectly(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const speed = parseFloat(document.getElementById('ttsSpeed')?.value || '0.85');
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ko-KR';
+                utterance.rate = speed;
+                const voices = window.speechSynthesis.getVoices();
+                const koVoice = voices.find(v => v.lang.includes('ko-KR') || v.lang.includes('ko_KR'));
+                if (koVoice) utterance.voice = koVoice;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // AI Explainer logic
+        async function analyzeSentence() {
+            const inputArea = document.getElementById('explainerInput');
+            const sentence = inputArea.value.trim();
+            if (!sentence) {
+                showToast("សូមសរសេរប្រយោគភាសាកូរ៉េដើម្បីវិភាគ", "fa-circle-exclamation");
+                return;
+            }
+
+            const btn = document.getElementById('explainerSubmitBtn');
+            const resultDiv = document.getElementById('explainerResult');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> កំពុងវិភាគប្រយោគ...`;
+            resultDiv.classList.add('hidden');
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${API_MODEL}:generateContent?key=${API_KEY}`;
+            const systemPrompt = "Act as an expert Korean-Khmer linguist and teacher. Analyze the Korean sentence supplied by the user. Formulate your response strictly in JSON adhering to the provided schema. Translate the sentence perfectly into natural Khmer, provide the phonetic transcription in Khmer, and breakdown each word/particle to explain its meaning and grammatical role in Khmer. Offer a simple grammar tip in Khmer explaining any patterns or suffixes.";
+
+            const payload = {
+                contents: [{ parts: [{ text: sentence }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            translation: { type: "STRING" },
+                            phonetics: { type: "STRING" },
+                            breakdown: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        element: { type: "STRING" },
+                                        meaning: { type: "STRING" }
+                                    },
+                                    required: ["element", "meaning"]
+                                }
+                            },
+                            grammarTip: { type: "STRING" }
+                        },
+                        required: ["translation", "phonetics", "breakdown", "grammarTip"]
+                    }
+                },
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (aiText) {
+                    const parsed = JSON.parse(aiText);
+                    
+                    let tableRows = "";
+                    parsed.breakdown.forEach(item => {
+                        tableRows += `
+                            <tr class="border-b border-slate-200">
+                                <td class="py-2 font-bold text-primary-900 font-korean text-sm sm:text-base leading-relaxed">${item.element}</td>
+                                <td class="py-2 text-xs sm:text-sm font-medium text-slate-700 font-khmer leading-relaxed">${item.meaning}</td>
+                            </tr>
+                        `;
+                    });
+
+                    resultDiv.innerHTML = `
+                        <div class="space-y-4">
+                            <div>
+                                <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-full font-khmer">លទ្ធផលវិភាគ</span>
+                                <h4 class="font-bold text-slate-800 text-base sm:text-lg font-korean mt-2 select-all leading-relaxed">${sentence}</h4>
+                                <p class="text-[11px] text-indigo-600 font-semibold italic mt-0.5 leading-relaxed">អានថា៖ ${parsed.phonetics}</p>
+                                <p class="text-xs sm:text-sm font-bold text-slate-700 mt-2 font-khmer leading-relaxed"><i class="fa-solid fa-language text-indigo-500 mr-1"></i> បកប្រែខ្មែរ៖ ${parsed.translation}</p>
+                            </div>
+
+                            <div class="border-t border-slate-200 pt-3">
+                                <h5 class="font-bold text-[11px] text-slate-400 uppercase tracking-wider mb-2 font-khmer">បំបែករចនាសម្ព័ន្ធពាក្យ៖</h5>
+                                <table class="w-full text-left">
+                                    <thead>
+                                        <tr class="border-b border-slate-200 text-[10px] text-slate-400 font-khmer">
+                                            <th class="pb-1.5 w-1/3">ពាក្យ/ភាគល្អិត</th>
+                                            <th class="pb-1.5 w-2/3">អត្ថន័យ និងតួនាទី</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${tableRows}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="border-t border-slate-200 pt-3">
+                                <h5 class="font-bold text-[11px] text-slate-400 uppercase tracking-wider mb-1 font-khmer">គន្លឹះវេយ្យាករណ៍សំខាន់ៗ៖</h5>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-semibold font-khmer">${parsed.grammarTip}</p>
+                            </div>
+                        </div>
+                    `;
+                    resultDiv.classList.remove('hidden');
+
+                } else {
+                    throw new Error();
+                }
+
+            } catch (err) {
+                showToast("មិនអាចដំណើរការវិភាគបានទេ។ សូមព្យាយាមម្តងទៀត!", "fa-circle-xmark", "text-red-500");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-magnifying-glass-chart"></i> វិភាគប្រយោគឥឡូវនេះ`;
+            }
+        }
+
+        // AI Custom Lesson Generator
+        async function generateCustomLesson() {
+            const topicInput = document.getElementById('generatorTopic');
+            const topic = topicInput.value.trim();
+            if (!topic) {
+                showToast("សូមសរសេរប្រធានបទមេរៀនសិន!", "fa-circle-exclamation");
+                return;
+            }
+
+            const level = document.getElementById('generatorLevel').value;
+            const length = parseInt(document.getElementById('generatorLength').value);
+            const btn = document.getElementById('generatorSubmitBtn');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> កំពុងសរសេរមេរៀនដោយ AI...`;
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${API_MODEL}:generateContent?key=${API_KEY}`;
+            const systemPrompt = `You are a professional native Korean curriculum developer. Generate a complete, high-quality Korean conversation learning lesson matching the user's specific topic in JSON format.
+            The JSON MUST strictly match the supplied schema.
+            The dialogue MUST have exactly ${length} lines alternating between speaker 'A' and 'B'.
+            Provide natural, useful conversation lines matching the chosen difficulty level '${level}' (basic, inter, advanced).
+            Include a 'phonetic' parameter containing correct and natural phonetic Khmer transcription spelling for each dialogue line.
+            Provide accurate 'kh' parameter containing natural Khmer translation.
+            Compile a list of 3 key 'vocab' terms with their correct Khmer translations.
+            Provide a complete 'grammar' block outlining the main grammatical structure used, its definition in Khmer, and an example with Khmer translation.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: `Create a custom Korean lesson. Topic: ${topic}. Difficulty level: ${level}. Lines of dialogue: ${length}.` }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            title: { type: "STRING" },
+                            dialogues: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        speaker: { type: "STRING" },
+                                        kr: { type: "STRING" },
+                                        phonetic: { type: "STRING" },
+                                        kh: { type: "STRING" }
+                                    },
+                                    required: ["speaker", "kr", "phonetic", "kh"]
+                                }
+                            },
+                            vocab: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        word: { type: "STRING" },
+                                        meaning: { type: "STRING" }
+                                    },
+                                    required: ["word", "meaning"]
+                                }
+                            },
+                            grammar: {
+                                type: "OBJECT",
+                                properties: {
+                                    structure: { type: "STRING" },
+                                    explanation: { type: "STRING" },
+                                    example_kr: { type: "STRING" },
+                                    example_kh: { type: "STRING" }
+                                },
+                                required: ["structure", "explanation", "example_kr", "example_kh"]
+                            }
+                        },
+                        required: ["title", "dialogues", "vocab", "grammar"]
+                    }
+                },
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                const aiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (aiResponseText) {
+                    const parsed = JSON.parse(aiResponseText);
+                    
+                    const nextId = lessons.length + 1;
+                    const newLesson = {
+                        id: nextId,
+                        title: parsed.title,
+                        category: level,
+                        dialogues: parsed.dialogues,
+                        vocab: parsed.vocab,
+                        grammar: parsed.grammar
+                    };
+
+                    lessons.push(newLesson);
+
+                    renderLessonList();
+                    updateCompletedCounter();
+                    
+                    switchMode('standard');
+                    selectLesson(nextId);
+
+                    topicInput.value = ""; 
+                    showToast(`មេរៀនទី ${nextId} ត្រូវបានបន្ថែមទៅក្នុងសៀវភៅរបស់អ្នក!`, "fa-circle-check", "text-green-500");
+
+                } else {
+                    throw new Error();
+                }
+
+            } catch (err) {
+                showToast("មិនអាចបង្កើតមេរៀនបានឡើយ។ សូមព្យាយាមម្តងទៀត!", "fa-circle-xmark", "text-red-500");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-gears"></i> បង្កើត និងបន្ថែមមេរៀនទៅក្នុងសៀវភៅ`;
+            }
+        }
+
+        // ----------------- STANDARD QUIZ SYSTEM -----------------
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let quizQuestions = [];
+
+        function startQuiz() {
+            quizQuestions = [];
+            const tempLessons = [...lessons].sort(() => 0.5 - Math.random());
+            
+            for (let i = 0; i < Math.min(5, tempLessons.length); i++) {
+                const lesson = tempLessons[i];
+                const dialogue = lesson.dialogues[Math.floor(Math.random() * lesson.dialogues.length)];
+                
+                const decoys = [];
+                while (decoys.length < 3) {
+                    const randomLvl = lessons[Math.floor(Math.random() * lessons.length)];
+                    const randomDia = randomLvl.dialogues[Math.floor(Math.random() * randomLvl.dialogues.length)];
+                    if (randomDia.kh !== dialogue.kh && !decoys.includes(randomDia.kh)) {
+                        decoys.push(randomDia.kh);
+                    }
+                }
+
+                const options = [...decoys, dialogue.kh].sort(() => 0.5 - Math.random());
+
+                quizQuestions.push({
+                    kr: dialogue.kr,
+                    answer: dialogue.kh,
+                    options: options
+                });
+            }
+
+            currentQuizIndex = 0;
+            quizScore = 0;
+            
+            document.getElementById('quizModal').classList.remove('hidden');
+            document.getElementById('quizModal').classList.add('flex');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const content = document.getElementById('quizContent');
+            
+            if (currentQuizIndex >= quizQuestions.length) {
+                content.innerHTML = `
+                    <div class="text-center py-6 space-y-4 font-khmer">
+                        <i class="fa-solid fa-medal text-5xl text-yellow-500 animate-bounce"></i>
+                        <h4 class="text-base sm:text-lg font-bold text-slate-800">ការធ្វើតេស្តត្រូវបានបញ្ចប់!</h4>
+                        <p class="text-xs sm:text-sm text-slate-500">ពិន្ទុឆ្លើយត្រូវរបស់អ្នក៖ <span class="text-primary-900 font-bold text-xl">${quizScore}/${quizQuestions.length}</span></p>
+                        
+                        <div class="pt-4 flex gap-3">
+                            <button onclick="startQuiz()" class="flex-1 bg-primary-900 text-white font-bold py-3 rounded-xl text-xs hover:bg-blue-800 transition-all shadow-md">
+                                លេងឡើងវិញ
+                            </button>
+                            <button onclick="closeQuiz()" class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-xl text-xs border border-slate-200 hover:bg-slate-200 transition-all">
+                                ត្រឡប់ក្រោយ
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizQuestions[currentQuizIndex];
+            
+            let optionsHtml = '';
+            q.options.forEach((opt, idx) => {
+                optionsHtml += `
+                    <button onclick="checkAnswer('${opt.replace(/'/g, "\\'")}')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-primary-900/50 hover:bg-slate-50 font-medium text-slate-700 text-xs sm:text-sm transition-all flex items-center justify-between font-khmer leading-relaxed">
+                        <span>${idx + 1}. ${opt}</span>
+                        <i class="fa-regular fa-circle text-slate-300"></i>
+                    </button>
+                `;
+            });
+
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center text-[10px] font-semibold text-slate-400 font-khmer">
+                        <span>សំណួរទី ${currentQuizIndex + 1}/${quizQuestions.length}</span>
+                        <span>ពិន្ទុ៖ ${quizScore}</span>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 text-center relative">
+                        <p class="text-[10px] text-indigo-500 font-bold tracking-widest uppercase mb-2 font-khmer">តើឃ្លាកូរ៉េខាងក្រោមមានន័យដូចម្តេច?</p>
+                        <p class="text-lg font-bold text-slate-800 font-korean tracking-wide mb-3 select-all">${q.kr}</p>
+                        <button onclick="speakKoreanDirectly('${q.kr.replace(/'/g, "\\'")}')" class="mx-auto flex items-center gap-2 text-[10px] font-bold text-primary-900 bg-white border border-slate-200 shadow-sm hover:bg-slate-100 transition-all px-3 py-1.5 rounded-lg font-khmer">
+                            <i class="fa-solid fa-volume-high"></i> ស្តាប់សំឡេង
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        ${optionsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkAnswer(selected) {
+            const q = quizQuestions[currentQuizIndex];
+            if (selected === q.answer) {
+                quizScore++;
+                showToast("ពិតជាត្រឹមត្រូវណាស់!", "fa-circle-check", "text-green-500");
+            } else {
+                showToast(`មិនត្រឹមត្រូវទេ!`, "fa-circle-xmark", "text-red-500");
+            }
+            
+            currentQuizIndex++;
+            setTimeout(() => {
+                renderQuizQuestion();
+            }, 1000);
+        }
+
+        function closeQuiz() {
+            document.getElementById('quizModal').classList.add('hidden');
+            document.getElementById('quizModal').classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
